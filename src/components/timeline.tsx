@@ -5,7 +5,8 @@ import Animated, { FadeIn, LinearTransition } from 'react-native-reanimated';
 
 import { categoryStyle, colors, radius, space } from '@/theme';
 import { durationLabel, flightDuration, localTime, nowAndNext, shortDate, tripPhase, zonedIso } from '@/lib/time';
-import { openNavigation, passKey, shopKey } from '@/lib/trip';
+import { resolveShopping } from '@/lib/shopping';
+import { openNavigation, passKey } from '@/lib/trip';
 import { useLedger } from '@/store/ledger';
 import type { Day, Flight, Stop, Trip } from '@/types/trip';
 
@@ -250,6 +251,24 @@ export function StopRow({ trip, stop, last, isNow, onDelete }: { trip: Trip; sto
                 {onDelete && stop.id.startsWith('u-') && <Pill small icon="trash" label="Delete" color={colors.rose} onPress={onDelete} />}
                 {flight && <Pill small icon="airplane" label="Flight details" color={colors.sky} onPress={() => router.push(`/trip/${trip.id}/flights`)} />}
                 {stay && <Pill small icon="bed" label="Booking" color={colors.sky} onPress={() => router.push(`/trip/${trip.id}/stays`)} />}
+                {stop.category === 'shopping' && (
+                  <Pill small icon="bag-handle" label="Shopping guide" color={colors.violet} onPress={() => router.push(`/trip/${trip.id}/shopping`)} />
+                )}
+                <Pill
+                  small
+                  icon="bookmark-outline"
+                  label="Save note"
+                  onPress={() =>
+                    router.push({
+                      pathname: '/trip/[id]/notes',
+                      params: {
+                        id: trip.id,
+                        title: stop.title,
+                        cat: stop.category === 'shopping' ? 'shopping' : stop.category === 'food' ? 'food' : stop.category === 'transit' || stop.category === 'flight' ? 'transport' : 'general',
+                      },
+                    })
+                  }
+                />
               </Row>
             </Animated.View>
           )}
@@ -266,8 +285,8 @@ export function DayHeader({ trip, day, onShare }: { trip: Trip; day: Day; onShar
   const marks = useLedger((st) => st.checklist);
   const dayPasses = (trip.passes ?? []).filter((p) => p.dayIndex === day.index && p.buy !== 'free');
   const toBook = dayPasses.filter((p) => (p.buy === 'online' || p.buy === 'gate') && !marks[passKey(trip.id, p.id)]?.done).length;
-  const dayShop = (trip.shopping?.items ?? []).filter((i) => i.spots.some((sp) => sp.dayIndex === day.index));
-  const shopLeft = dayShop.filter((i) => !marks[shopKey(trip.id, i.id)]?.done).length;
+  const dayShop = resolveShopping(trip, marks).filter((i) => i.verdict !== 'skip' && i.spots.some((sp) => sp.dayIndex === day.index));
+  const shopLeft = dayShop.filter((i) => !i.picked).length;
   return (
     <View style={{ paddingHorizontal: space.lg, marginTop: space.lg, marginBottom: space.md }}>
       <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>

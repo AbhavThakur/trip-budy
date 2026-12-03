@@ -55,6 +55,13 @@ export function CurrencyConverter({ currency, bare }: { currency: Currency; bare
           />
         ))}
       </Row>
+      {currency.code === 'VND' && (
+        <View style={{ marginTop: space.md, padding: space.sm, borderRadius: radius.sm, backgroundColor: colors.roseSoft }}>
+          <Txt v="small" color={colors.rose} style={{ fontSize: 12 }}>
+            ₫20,000 & ₫500,000 polymer notes look nearly identical in blue-green — count zeros! ATM: use VPBank (avoid TPBank ~3.3% fee).
+          </Txt>
+        </View>
+      )}
     </Wrap>
   );
 }

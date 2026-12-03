@@ -7,6 +7,8 @@ import { Button, Card, Icon, IconButton, Pill, Row, SectionTitle, StatusBadge, T
 import { localDate, shortDate } from '@/lib/time';
 import { call, openNavigation, useMe } from '@/lib/trip';
 import { ImportSheet } from '@/components/import-sheet';
+import { resolveNotes } from '@/lib/notes';
+import { resolveShopping } from '@/lib/shopping';
 import { attachDocument, pickManyDocuments, useVaultLock, type PickedFile } from '@/lib/vault';
 import { liveRows, useLedger } from '@/store/ledger';
 import { useTripId } from '@/lib/trip-context';
@@ -32,7 +34,10 @@ export default function Vault() {
   const insets = useSafeAreaInsets();
   const me = useMe(trip);
   const docsRec = useLedger((s) => s.docs);
+  const marksRec = useLedger((s) => s.checklist);
   const files = useMemo(() => liveRows(docsRec, trip.id), [docsRec, trip.id]);
+  const shopItems = useMemo(() => resolveShopping(trip, marksRec), [trip, marksRec]);
+  const notesCount = useMemo(() => resolveNotes(trip, marksRec, me?.id).length, [trip, marksRec, me?.id]);
   const [view, setView] = useState<'mine' | 'group' | 'all'>('mine');
   const [who, setWho] = useState<string>('all');
   const lock = useVaultLock();
@@ -69,18 +74,27 @@ export default function Vault() {
         ))}
       </View>
 
-      {trip.shopping && (
-        <Pressable onPress={() => router.push(`/trip/${trip.id}/shopping`)} style={({ pressed }) => [{ marginTop: space.sm, padding: space.md, borderRadius: radius.lg, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, flexDirection: 'row', alignItems: 'center', gap: space.md, opacity: pressed ? 0.8 : 1 }]}>
-          <Icon name="bag-handle" color={colors.violet} size={24} />
-          <View style={{ flex: 1 }}>
-            <Txt v="h3">Shopping guide</Txt>
-            <Txt v="small" color={colors.textDim}>
-              {trip.shopping.items.length} things worth buying, where and when · bargaining tips
-            </Txt>
-          </View>
-          <Icon name="chevron-forward" size={16} color={colors.textDim} />
-        </Pressable>
-      )}
+      <Pressable onPress={() => router.push(`/trip/${trip.id}/shopping`)} style={({ pressed }) => [{ marginTop: space.sm, padding: space.md, borderRadius: radius.lg, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, flexDirection: 'row', alignItems: 'center', gap: space.md, opacity: pressed ? 0.8 : 1 }]}>
+        <Icon name="bag-handle" color={colors.violet} size={24} />
+        <View style={{ flex: 1 }}>
+          <Txt v="h3">Shopping guide</Txt>
+          <Txt v="small" color={colors.textDim}>
+            {shopItems.length} items · customisable picks, notes & bargaining calc
+          </Txt>
+        </View>
+        <Icon name="chevron-forward" size={16} color={colors.textDim} />
+      </Pressable>
+
+      <Pressable onPress={() => router.push(`/trip/${trip.id}/notes`)} style={({ pressed }) => [{ marginTop: space.sm, padding: space.md, borderRadius: radius.lg, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, flexDirection: 'row', alignItems: 'center', gap: space.md, opacity: pressed ? 0.8 : 1 }]}>
+        <Icon name="bookmarks" color={colors.gold} size={24} />
+        <View style={{ flex: 1 }}>
+          <Txt v="h3">Notes & saved links</Txt>
+          <Txt v="small" color={colors.textDim}>
+            {notesCount ? `${notesCount} saved · family & personal to ${me?.shortName ?? 'you'}` : `Save links, shop finds & personal reminders for ${me?.shortName ?? 'your account'}`}
+          </Txt>
+        </View>
+        <Icon name="chevron-forward" size={16} color={colors.textDim} />
+      </Pressable>
 
       <Row style={{ marginTop: space.md }}>
         {sos.map((e) => (

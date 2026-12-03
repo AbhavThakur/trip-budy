@@ -256,3 +256,90 @@ test('Vietnam shopping guide is complete and consistent', () => {
   for (const cat of ['coffee', 'food', 'clothing', 'fashion', 'decor', 'gifts', 'beauty', 'electronics']) assert.ok(g.items.some((i) => i.category === cat), cat);
   assert.ok(normalizeImportedTrip(JSON.parse(JSON.stringify(vietnam))).trip.shopping, 'shopping survives import');
 });
+
+import { noteMarkId, resolveNotes } from '../src/lib/notes.ts';
+import { resolveShopping, shopCustomMarkId, shopNoteMarkId, shopWantMarkId } from '../src/lib/shopping.ts';
+
+test('customisable shopping guide merges custom items, wishlists and per-account notes', () => {
+  const firstId = vietnam.shopping.items[0].id;
+  const marks = {
+    [shopWantMarkId('vietnam-2026', firstId, 'aanya')]: {
+      id: shopWantMarkId('vietnam-2026', firstId, 'aanya'),
+      tripId: 'vietnam-2026',
+      itemId: `shopwant:${firstId}`,
+      travelerId: 'aanya',
+      done: true,
+      updatedAt: '2026-12-03T01:00:00Z',
+    },
+    [shopNoteMarkId('vietnam-2026', firstId, 'arjit')]: {
+      id: shopNoteMarkId('vietnam-2026', firstId, 'arjit'),
+      tripId: 'vietnam-2026',
+      itemId: `shopnote:${firstId}`,
+      travelerId: 'arjit',
+      done: true,
+      note: 'Check size UK 9 on sale rack',
+      url: 'youtube.com/watch?v=test123',
+      updatedAt: '2026-12-03T02:00:00Z',
+      updatedBy: 'arjit',
+    },
+    [shopCustomMarkId('vietnam-2026', 'sc-test1')]: {
+      id: shopCustomMarkId('vietnam-2026', 'sc-test1'),
+      tripId: 'vietnam-2026',
+      itemId: 'shopcustom:sc-test1',
+      travelerId: '',
+      done: true,
+      title: 'Birkenstock Bostons',
+      category: 'fashion',
+      city: 'Hanoi',
+      place: 'Lương Văn Can',
+      dayIndex: 4,
+      forTravelerIds: ['aanya'],
+      updatedAt: '2026-12-03T03:00:00Z',
+      updatedBy: 'aanya',
+    },
+  };
+  const list = resolveShopping(vietnam, marks);
+  assert.equal(list.length, vietnam.shopping.items.length + 1);
+  const custom = list.find((x) => x.id === 'sc-test1');
+  assert.ok(custom && custom.custom && custom.createdBy === 'aanya');
+  assert.deepEqual(custom.wantedBy, ['aanya']);
+  const first = list.find((x) => x.id === firstId);
+  assert.ok(first.wantedBy.includes('aanya'));
+  assert.equal(first.travelerNotes[0].url, 'https://youtube.com/watch?v=test123');
+});
+
+test('account notes respect private vs family scope per viewer', () => {
+  const marks = {
+    [noteMarkId('vietnam-2026', 'n-fam')]: {
+      id: noteMarkId('vietnam-2026', 'n-fam'),
+      tripId: 'vietnam-2026',
+      itemId: 'note:n-fam',
+      travelerId: '',
+      done: true,
+      title: 'Zalo & Grab ready',
+      note: 'Share cab savings',
+      scope: 'family',
+      category: 'transport',
+      updatedAt: '2026-12-03T02:00:00Z',
+      updatedBy: 'abhav',
+    },
+    [noteMarkId('vietnam-2026', 'n-priv')]: {
+      id: noteMarkId('vietnam-2026', 'n-priv'),
+      tripId: 'vietnam-2026',
+      itemId: 'note:n-priv',
+      travelerId: 'aanya',
+      done: true,
+      title: 'Gift surprise',
+      note: 'Buy wooden stamp for parents',
+      scope: 'private',
+      category: 'shopping',
+      updatedAt: '2026-12-03T03:00:00Z',
+      updatedBy: 'aanya',
+    },
+  };
+  const aanyaView = resolveNotes(vietnam, marks, 'aanya');
+  const abhavView = resolveNotes(vietnam, marks, 'abhav');
+  assert.equal(aanyaView.length, 2);
+  assert.equal(abhavView.length, 1);
+  assert.equal(abhavView[0].id, 'n-fam');
+});

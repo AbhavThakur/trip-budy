@@ -2,7 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { View } from 'react-native';
 
 import { Screen } from '@/components/screen';
-import { Button, Card, KeyValue, Row, StatusBadge, Txt } from '@/components/ui';
+import { Button, Card, Icon, KeyValue, Row, StatusBadge, Txt } from '@/components/ui';
 import { formatMoney } from '@/lib/money';
 import { localTime, shortDate } from '@/lib/time';
 import { call, openNavigation, travelerName } from '@/lib/trip';
@@ -68,6 +68,14 @@ export default function Stays() {
           </View>
           <KeyValue k="Booked via" v={s.bookedVia} />
           <KeyValue k="Payment" v={s.payment} />
+          {(s.payment?.includes('CASH') || s.notes?.includes('CASH')) && (
+            <Row style={{ marginTop: space.sm, padding: space.sm, borderRadius: 10, backgroundColor: colors.roseSoft, alignItems: 'flex-start' }} gap={space.sm}>
+              <Icon name="cash-outline" size={16} color={colors.rose} />
+              <Txt v="small" color={colors.rose} style={{ flex: 1, fontWeight: '700' }}>
+                {s.payment}
+              </Txt>
+            </Row>
+          )}
           <KeyValue k="Cancellation" v={s.cancellation} />
           <KeyValue k="Phone" v={s.phone} onPress={s.phone ? () => call(s.phone!) : undefined} />
           {s.notes && (

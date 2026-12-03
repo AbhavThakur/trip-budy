@@ -260,6 +260,12 @@ export interface ShopItem {
   titleLocal?: string;
   why: string;
   price?: string;
+  /** curated recommendation tier: must-buy, conditional deal, or avoid/trap */
+  verdict?: 'must' | 'deal' | 'skip';
+  /** store opening hours / closing-time warning */
+  hours?: string;
+  /** optional reference link (shop / map / video) */
+  url?: string;
   /** safe for vegetarian travelers */
   veg?: boolean;
   fragile?: boolean;

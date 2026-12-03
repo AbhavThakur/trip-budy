@@ -236,7 +236,7 @@
       "status": "Quoted (4★ Premium)",
       "coords": [
         21.0182,
-        105.8540
+        105.854
       ],
       "amenities": [
         "French Quarter Location",
@@ -632,7 +632,7 @@
       "date": "Fri, Dec 4, 2026",
       "title": "Hanoi Arrival & Fly to Da Nang Beachfront",
       "subtitle": "Connecting Flights, My Khe Ocean Breeze & Dragon Carp Marina",
-      "weather": "25°C • Pleasant Coastal Breeze",
+      "weather": "24–28°C · Mostly Cloudy · 49% Rain Chance (Carry Umbrella)",
       "hotelName": "TMS Hotel Da Nang Beach (Premier Oceanfront Suite)",
       "atAGlanceHighlights": [
         "Land Hanoi Noi Bai T2 (05:20 AM), free shuttle to T1 for 09:00 AM Da Nang flight",
@@ -648,7 +648,7 @@
           "category": "transit",
           "type": "transit",
           "address": "Phu Minh, Soc Son, Hanoi",
-          "notes": "IndiGo 6E-1631 lands at 05:20 AM. Complete immigration with printed e-Visas. Collect check-in baggage. Hop onto the free yellow shuttle bus right outside Arrivals connecting T2 (International) to T1 (Domestic) in 10 minutes.",
+          "notes": "IndiGo 6E-1631 lands 05:20 AM at T2. Clear immigration with printed e-Visas, collect luggage, clear customs, exit to Column 12 for the free shuttle bus to T1 Domestic (every 15–20m, ~5m ride), then re-check in with VietJet.",
           "seniorTip": "Free electric golf carts available inside T2 for senior parents. Flat baggage trolleys right at carousel.",
           "insiderTip": "Exchange $50 into VND at VietinBank counter in arrival hall for petty cash (water, taxi tips).",
           "lat": 21.2212,
@@ -742,8 +742,8 @@
           "category": "shopping",
           "type": "shopping",
           "address": "119 Tran Phu, Hai Chau 1, Da Nang",
-          "notes": "Da Nang's central trading market dating back to French colonial times. Famous as the ultimate hub for Vietnamese cashews, dried mangoes, and coffee.",
-          "shoppingGem": "A-Grade Vietnamese Cashews with skin (Hạt Điều Loại 1 Bình Phước). Target price: 180,000 – 210,000 ₫/kg (~₹600/kg). Insist on fresh vacuum sealed 500g pouches.",
+          "notes": "Near Han Market: GO! Da Nang (08:00–22:00, fixed price + free cardboard packing boxes outside checkout) and Con Market (07:00–19:00, visit BEFORE 18:00 for 200k–300k/kg cashews). Han Market starts high (~170k quoted vs 95k–100k/500g real). Pizza 4P's is 5 min walk away!",
+          "shoppingGem": "GO! Da Nang Coffee Hack: Buy Arch Cafe (creamy coconut) + Cocofé (dark coffee), mix 1 pkt each over ice + condensed milk (~20k), Bánh Cốm & peelable gummies (15k–30k).",
           "insiderTip": "Stall #122 and #135 specialize in export quality cashews and provide free sample tastings.",
           "seniorTip": "Ground floor is fully flat and accessible; avoid narrow upper mezzanine clothing section.",
           "lat": 16.0682,
@@ -1203,7 +1203,7 @@
           "category": "shopping",
           "type": "shopping",
           "address": "Hang Gai & Dong Xuan, Hoan Kiem, Hanoi",
-          "notes": "Hanoi's premier shopping street for fine Mulberry silk, hand-embroidered linens, and Dong Xuan wholesale coffee beans.",
+          "notes": "GO TO UMOVE FIRST after Urban Alley check-in (Umove closes 18:00 Mon–Sat, closed Sun!). Then walk Old Quarter loop: Hoàn Kiếm → Hàng Đào → Hàng Ngang → Hàng Đường → Hàng Bồ → Hàng Cân → Lương Văn Can. Skip INSIDE Đồng Xuân (wholesale thok) — shop outside fixed-price lanes (600k–800k). HOKA Vincom Bà Triệu & Đồng Hồ Hải Triều stay open late (21:30–22:00).",
           "shoppingGem": "100% pure Mulberry silk scarves (₹400 – ₹1,000 at Khai Silk / Tan My Design), stainless steel Vietnamese Phin coffee drip filters (35,000 ₫ / ₹110), and vacuum-sealed Trung Nguyên Legend coffee boxes.",
           "lat": 21.0328,
           "lng": 105.8491,
@@ -1527,13 +1527,13 @@
           "flightKey": "han_del"
         },
         {
-          "name": "8.5% VAT Cash Refund Counter (Noi Bai T2)",
+          "name": "6.8% VAT Cash Refund Counter (Noi Bai T2)",
           "vietnamese": "Quầy Hoàn Thuế VAT 8.5% Sân bay Nội Bài",
           "time": "15:30 – 16:30",
           "category": "shopping",
           "type": "shopping",
           "address": "Terminal 2 Departure Hall (Before Security), Noi Bai Airport",
-          "notes": "Customs Inspection Counter located next to Pillar 10 before immigration. Present your passport, boarding pass/e-ticket, VAT refund declaration forms, and original receipts for shopping items (electronics, cashews, coffee, silk). Customs inspects goods and stamps the form.",
+          "notes": "Arrive ~3h early (16:10). Step 1: Customs VAT Inspection Counter BEFORE luggage drop (passport, official VAT declaration form, unused sealed items). Step 2: Collect payout AFTER immigration.",
           "shoppingGem": "Collect net 8.5% VAT CASH REFUND immediately in USD or VND at the BIDV / Vietcombank bank refund counter located right past security!",
           "insiderTip": "Keep purchased high-value items (keyboards, silk, watches) in cabin baggage so customs can verify them easily.",
           "seniorTip": "Priority assistance counter available for senior travelers.",
@@ -1696,13 +1696,13 @@
         {
           "id": "c4_3",
           "text": "Withdraw $400–$600 Crisp Uncreased $100 USD Bills",
-          "desc": "Must be Series 2013 or newer with zero tears, stamps or folds for highest gold shop exchange in Hanoi (Hà Trung).",
+          "desc": "Carry crisp USD + VND cash (keep ₫5,285,639 VND ready for Delicate Hotel!). Watch out: ₫20k and ₫500k blue-green notes look similar — count zeros!",
           "defaultChecked": false
         },
         {
           "id": "c4_4",
           "text": "Carry 2 Backup Physical Credit Cards",
-          "desc": "Keep separate in secondary wallet; enable international email OTP for emergency bookings.",
+          "desc": "ATM Rule: TPBank now charges ~3.3% fee. Use VPBank (fee-free up to ₫10M), decline conversion (choose VND), and wait for card AFTER cash dispenses.",
           "defaultChecked": true
         }
       ]
@@ -1713,14 +1713,14 @@
       "items": [
         {
           "id": "c5_1",
-          "text": "Purchase & Setup Vietnam Travel eSIMs (Viettel)",
-          "desc": "Buy Viettel / Vinaphone unlimited data packages via Airalo or Klook for all 5 phones.",
+          "text": "Install MobiMatter Vinaphone 10GB eSIM (Off Until Landing)",
+          "desc": "Install on home Wi-Fi tonight, keep switched OFF until landing in Hanoi. Test offline maps.",
           "defaultChecked": false
         },
         {
           "id": "c5_2",
-          "text": "Install Grab App & Link Zero-Forex Card in India",
-          "desc": "Crucial: link card while still in India to receive bank SMS OTP. Works seamlessly upon landing.",
+          "text": "Install Grab, Xanh SM, inDrive & Zalo in India",
+          "desc": "Xanh SM & inDrive often beat Grab in Hanoi & Da Nang. Pay Grab in cash on long rides to avoid ~4% foreign card fee. Guides & drivers use Zalo alongside WhatsApp.",
           "defaultChecked": true
         },
         {
@@ -1762,7 +1762,7 @@
         {
           "id": "c6_4",
           "text": "Compact Travel Umbrellas / Ponchos",
-          "desc": "Lightweight foldable umbrellas for brief passing tropical showers.",
+          "desc": "Da Nang forecast for Fri Dec 4 is cloudy with 49% rain chance (24–28°C) — keep compact umbrella or light poncho in your daypack.",
           "defaultChecked": false
         },
         {
@@ -1852,13 +1852,13 @@
         {
           "id": "c9_1",
           "text": "Document Zipper Pouch in Carry-On Bag",
-          "desc": "All 5 passports, visa printouts, flight e-tickets, hotel booking printouts within quick reach.",
+          "desc": "Put all 5 e-Visas (pages 5–9), 5 Care Health certificates, Orient forex invoice, hotel confirmations, Klook Ninh Binh voucher & passports in 1 folder.",
           "defaultChecked": false
         },
         {
           "id": "c9_2",
-          "text": "Strictly Cabin-Only: Power Banks (< 20,000 mAh)",
-          "desc": "Lithium batteries are strictly prohibited in checked luggage in Vietnam. Keep in handbag.",
+          "text": "VietJet Cabin-Only: Power Banks (Max 2 ≤100Wh, Pouched)",
+          "desc": "Carry in hand luggage ONLY, individually insulated/pouched & clearly visible, NEVER use onboard! Mind VietJet 7 kg combined cabin limit (main + personal bag).",
           "defaultChecked": false
         },
         {
@@ -1876,25 +1876,25 @@
       ]
     },
     {
-      "phase": "Phase 10: On-Ground VAT 8.5% Cash Refund",
+      "phase": "Phase 10: On-Ground VAT (~6.8% Net) Refund",
       "badge": "On Ground",
       "items": [
         {
           "id": "c10_1",
           "text": "Request Official 'Hóa Đơn GTGT' Green VAT Invoice",
-          "desc": "For retail purchases > 2,000,000 VND at participating stores (FPT Shop, TopZone, Khai Silk).",
+          "desc": "Vietnam 2026 VAT rate is 8% (~6.8% net refund) on ≥₫2,000,000 same-day receipt. Confirm participating store & get official VAT declaration form with passport.",
           "defaultChecked": false
         },
         {
           "id": "c10_2",
           "text": "Inspect Goods at Noi Bai T2 Customs Pillar 10",
-          "desc": "Visit Customs Inspection Counter on 3rd floor before passport control. Present items and receipts.",
+          "desc": "At Noi Bai T2: inspect sealed unused items at Customs VAT Counter in public hall BEFORE luggage drop.",
           "defaultChecked": false
         },
         {
           "id": "c10_3",
           "text": "Collect Cash Refund in USD or VND at Airport Bank Booth",
-          "desc": "Head to BIDV or Vietcombank counter past security to collect instant net 8.5% cash refund.",
+          "desc": "Collect cash/card payout at VAT Refund Payment Counter AFTER immigration.",
           "defaultChecked": false
         }
       ]
@@ -2025,6 +2025,27 @@
         "cuisine": "Traditional Hoi An Chay",
         "address": "471 Cua Dai, Hoi An",
         "note": "Authentic Cao Lau and White Rose dumplings crafted with vegetarian mushroom broth."
+      },
+      {
+        "city": "Da Nang",
+        "name": "Pizza 4P's (Indochina Riverside)",
+        "cuisine": "Artisanal Vegetarian Pizza",
+        "address": "74 Bạch Đằng, Hải Châu, Đà Nẵng (5 min from Han Market)",
+        "note": "House-made fresh burrata & mozzarella margherita pizza."
+      },
+      {
+        "city": "Hanoi",
+        "name": "Loading T Café",
+        "cuisine": "Heritage Coconut Coffee",
+        "address": "8 Chân Cầm, Hoàn Kiếm, Hà Nội",
+        "note": "Famous roasted coconut coffee (~70k VND) inside a colonial mansion."
+      },
+      {
+        "city": "Hanoi",
+        "name": "Rajbhog Indian Vegetarian",
+        "cuisine": "Pure Indian Veg / Parathas",
+        "address": "Hoàn Kiếm, Hà Nội",
+        "note": "Comforting Indian vegetarian thalis and stuffed parathas in Hanoi."
       }
     ]
   },

@@ -48,6 +48,20 @@ export interface ChecklistMark extends SyncedRow {
   note?: string;
   label?: string;
   category?: string;
+  /** Optional fields used by custom shopping items, per-traveler item notes, and account notes/links. */
+  title?: string;
+  titleLocal?: string;
+  why?: string;
+  price?: string;
+  place?: string;
+  city?: string;
+  dayIndex?: number;
+  url?: string;
+  verdict?: 'must' | 'deal' | 'skip';
+  veg?: boolean;
+  fragile?: boolean;
+  forTravelerIds?: ID[];
+  scope?: 'family' | 'private';
 }
 
 export interface DocFile extends SyncedRow {
