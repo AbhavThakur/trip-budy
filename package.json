@@ -64,6 +64,8 @@
     "web": "expo start --web",
     "lint": "expo lint",
     "import-trips": "node scripts/import-trips.mjs",
+    "postinstall": "node scripts/import-trips.mjs",
+    "eas-build-post-install": "node scripts/import-trips.mjs",
     "typecheck": "tsc --noEmit",
     "test": "node --test --experimental-strip-types tests/*.test.mjs",
     "android:apk": "cd android && ./gradlew assembleRelease",

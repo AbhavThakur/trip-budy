@@ -140,6 +140,8 @@ export interface Day {
   weather?: string;
   stayId?: ID;
   highlights?: string[];
+  /** optional pre-loaded outfit ideas keyed by traveler id */
+  defaultOutfits?: Record<ID, string>;
   stops: Stop[];
 }
 
@@ -288,6 +290,19 @@ export interface ShopGuide {
   rules: ShopRule[];
 }
 
+export type PoseGroup = 'couples' | 'family' | 'parents' | 'solo';
+
+export interface PoseIdea {
+  id: ID;
+  group: PoseGroup;
+  dayIndex?: number;
+  title: string;
+  spot: string;
+  framing: string;
+  cue: string;
+  diagram?: 'bridge-walk' | 'lantern-glow' | 'boat-sit' | 'arch-frame' | 'family-v' | 'sunset-toast' | 'track-lean' | 'beach-stroll';
+}
+
 export interface OfflineRegion {
   id: ID;
   name: string;
@@ -323,6 +338,7 @@ export interface Trip {
   budget: BudgetLine[];
   passes?: Pass[];
   shopping?: ShopGuide;
+  poses?: PoseIdea[];
   offlineRegions: OfflineRegion[];
   /** human-readable list of things still unverified, surfaced on the readiness screen */
   openQuestions?: string[];

@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { vietnamCore, hotelRenames, extraPhrases } from './seed/vietnam.core.mjs';
+import { vietnamCore, hotelRenames, extraPhrases, defaultDayOutfits } from './seed/vietnam.core.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const legacyDir = path.resolve(root, 'scripts/seed/legacy');
@@ -111,6 +111,7 @@ function buildVietnam() {
       index: d.day, date, title: rename(d.title), subtitle: rename(d.subtitle), weather: d.weather,
       stayId: stayForDate(date),
       highlights: list(d.atAGlanceHighlights),
+      ...(defaultDayOutfits[d.day] ? { defaultOutfits: defaultDayOutfits[d.day] } : {}),
       stops,
     });
   }

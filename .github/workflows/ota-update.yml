@@ -1,0 +1,102 @@
+name: EAS OTA Update (Android Production)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'assets/**'
+      - 'scripts/seed/**'
+      - 'scripts/import-trips.mjs'
+      - 'app.json'
+      - 'app.config.js'
+      - 'eas.json'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/ota-update.yml'
+  workflow_dispatch:
+    inputs:
+      message:
+        description: 'Custom OTA release note (defaults to commit subject)'
+        required: false
+        default: ''
+
+concurrency:
+  group: ota-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies and generate trip JSONs
+        run: npm ci
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Expo lint (React Compiler + ESLint)
+        run: npx expo lint
+
+      - name: Unit tests
+        run: npm test
+
+  ota-update:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check EXPO_TOKEN secret
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::error::Missing EXPO_TOKEN repository secret. Create an Expo access token at https://expo.dev/accounts/white_devil/settings/access-tokens and add it in GitHub -> Settings -> Secrets and variables -> Actions -> EXPO_TOKEN."
+            exit 1
+          fi
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies and generate trip JSONs
+        run: npm ci
+
+      - name: Setup Expo & EAS
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Publish Android OTA update
+        env:
+          INPUT_MESSAGE: ${{ github.event.inputs.message }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          MSG="$INPUT_MESSAGE"
+          if [ -z "$MSG" ]; then
+            MSG=$(printf '%s' "$COMMIT_MESSAGE" | head -n 1)
+          fi
+          if [ -z "$MSG" ]; then
+            MSG="OTA update ${GITHUB_SHA::7}"
+          fi
+          npx eas-cli@latest update \
+            --channel production \
+            --environment production \
+            --platform android \
+            --non-interactive \
+            --message "$MSG"

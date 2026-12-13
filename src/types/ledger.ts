@@ -62,6 +62,9 @@ export interface ChecklistMark extends SyncedRow {
   fragile?: boolean;
   forTravelerIds?: ID[];
   scope?: 'family' | 'private';
+  /** optional attached image id & remote storage path for outfit/pose photos */
+  fileId?: ID;
+  receiptPath?: string;
 }
 
 export interface DocFile extends SyncedRow {

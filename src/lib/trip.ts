@@ -3,9 +3,9 @@ import { Linking, Share } from 'react-native';
 
 import { checklistKey, liveRows, useLedger } from '@/store/ledger';
 import { useSession } from '@/store/session';
-import type { ID, Stop, Traveler, Trip } from '@/types/trip';
+import type { ID, Traveler, Trip } from '@/types/trip';
 
-import { localTime, shortDate, stopsForDay } from './time';
+import { formatDriverDayShare, formatFamilyDayShare } from './time';
 
 /** Current traveler on this phone (falls back to the trip lead, then the first traveler). */
 export function useMe(trip?: Trip): Traveler | undefined {
@@ -59,12 +59,13 @@ export function openNavigation(s: { lat?: number; lng?: number; address?: string
 export const call = (phone: string) => Linking.openURL(`tel:${phone.replace(/[^\d+]/g, '')}`);
 
 export function shareDay(trip: Trip, dayIndex: number) {
-  const day = trip.days.find((d) => d.index === dayIndex);
-  if (!day) return;
-  const lines = stopsForDay(trip, day).map((s: Stop) => {
-    const map = s.lat != null ? `\n   📍 https://maps.google.com/?q=${s.lat},${s.lng}` : '';
-    return `• ${localTime(s.start) || '—'}  ${s.title}${map}`;
-  });
-  const message = `${trip.flag} *${trip.title} — Day ${day.index}* (${shortDate(day.date)})\n_${day.title}_\n\n${lines.join('\n')}`;
+  const message = formatFamilyDayShare(trip, dayIndex);
+  if (!message) return;
+  return Share.share({ message });
+}
+
+export function shareDriverDay(trip: Trip, dayIndex: number) {
+  const message = formatDriverDayShare(trip, dayIndex);
+  if (!message) return;
   return Share.share({ message });
 }

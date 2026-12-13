@@ -125,3 +125,58 @@ export function zonedIso(ymd: string, hhmm: string, timeZone: string) {
   const abs = Math.abs(offMin);
   return `${ymd}T${hhmm}:00${sign}${String(Math.floor(abs / 60)).padStart(2, '0')}:${String(abs % 60).padStart(2, '0')}`;
 }
+
+export function formatFamilyDayShare(trip: Trip, dayIndex: number): string {
+  const day = trip.days.find((d) => d.index === dayIndex);
+  if (!day) return '';
+  const lines = stopsForDay(trip, day).map((s: Stop) => {
+    const map = s.lat != null && s.lng != null ? `\n   📍 https://maps.google.com/?q=${s.lat},${s.lng}` : '';
+    return `• ${localTime(s.start) || '—'}  ${s.title}${map}`;
+  });
+  return `${trip.flag} *${trip.title} — Day ${day.index}* (${shortDate(day.date)})\n_${day.title}_\n\n${lines.join('\n')}`;
+}
+
+/** Clean, bilingual road-only itinerary tailored for full-day private car / limousine drivers. */
+export function formatDriverDayShare(trip: Trip, dayIndex: number): string {
+  const day = trip.days.find((d) => d.index === dayIndex);
+  if (!day) return '';
+  const isVi = trip.speechLocale.startsWith('vi');
+  const staysSorted = trip.stays;
+  const pickupStay =
+    staysSorted.find((s) => s.checkIn.slice(0, 10) <= day.date && s.checkOut.slice(0, 10) >= day.date) ??
+    staysSorted.find((s) => s.id === day.stayId);
+  const dropStay = staysSorted.find((s) => s.id === day.stayId) ?? pickupStay;
+
+  const roadStops = stopsForDay(trip, day).filter((s) => s.category !== 'flight' && !s.ref);
+  const firstTime = localTime(roadStops[0]?.start) || '08:30';
+  const pax = trip.travelers.length;
+
+  const mapLine = (item: { lat?: number; lng?: number; address?: string; title?: string }) => {
+    if (item.lat != null && item.lng != null) return `https://maps.google.com/?q=${item.lat},${item.lng}`;
+    if (item.address) return `https://maps.google.com/?q=${encodeURIComponent(item.address)}`;
+    return item.title ? `https://maps.google.com/?q=${encodeURIComponent(item.title)}` : '';
+  };
+
+  const stopLines = roadStops.map((s, idx) => {
+    const t = localTime(s.start) || 'Flexible';
+    const name = s.titleLocal && s.titleLocal !== s.title ? `${s.titleLocal} (${s.title})` : s.title;
+    const pin = mapLine(s);
+    return `${idx + 1}. ${t} — ${name}${pin ? `\n   📍 ${pin}` : ''}`;
+  });
+
+  const header = isVi
+    ? `Xin chào bác tài! ${trip.flag} Lịch trình xe riêng ngày ${shortDate(day.date)} (${pax} khách):\nHello Driver! Private Car Route — ${shortDate(day.date)} (${pax} pax):`
+    : `Hello Driver! Private Car Route for ${shortDate(day.date)} (${pax} pax):`;
+
+  const pickupBlock = pickupStay
+    ? `\n\n🏨 ${isVi ? 'Đón khách / Pickup' : 'Pickup'}: ${firstTime}\n${pickupStay.name}${pickupStay.addressLocal ? ` — ${pickupStay.addressLocal}` : ` — ${pickupStay.address}`}\n📍 ${mapLine(pickupStay)}`
+    : '';
+
+  const dropBlock = dropStay
+    ? `\n\n🏨 ${isVi ? 'Trả khách / Drop-off' : 'Drop-off'}: ${dropStay.name}${dropStay.addressLocal ? ` (${dropStay.addressLocal})` : ''}`
+    : '';
+
+  const footer = isVi ? '\n\nCảm ơn bác tài rất nhiều! 🙏' : '\n\nThank you very much! 🙏';
+
+  return `${header}${pickupBlock}\n\n${stopLines.join('\n\n')}${dropBlock}${footer}`;
+}

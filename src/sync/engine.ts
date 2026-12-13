@@ -10,7 +10,7 @@ import { useLedger } from '@/store/ledger';
 import { useSession } from '@/store/session';
 import { mergeWithBundle } from '@/lib/trip-merge';
 import { bundledById, useTrips } from '@/store/trips';
-import type { DocFile, Expense, LedgerTable } from '@/types/ledger';
+import type { ChecklistMark, DocFile, Expense, LedgerTable } from '@/types/ledger';
 import type { ID, Trip } from '@/types/trip';
 
 /**
@@ -80,6 +80,15 @@ async function uploadPendingFiles() {
     if (error) throw error;
     useLedger.getState().put('expenses', { ...e, receiptPath: path });
   }
+  const checklistPhotos = Object.values(ledger.checklist).filter((c) => shared.has(c.tripId) && !c.deleted && c.fileId && c.receiptPath?.startsWith('local:'));
+  for (const c of checklistPhotos) {
+    const f = localFile(c.fileId!, 'image/jpeg');
+    if (!f.exists) continue;
+    const path = remotePathFor(c.tripId, c.fileId!, 'image/jpeg');
+    const { error } = await sb.storage.from(DOCS_BUCKET).upload(path, await f.arrayBuffer(), { contentType: 'image/jpeg', upsert: true });
+    if (error) throw error;
+    useLedger.getState().put('checklist', { ...c, receiptPath: path });
+  }
 }
 
 async function flushOutbox() {
@@ -144,11 +153,13 @@ function applyRows(rows: DbRow[]) {
 
 async function downloadMissingFiles() {
   const sb = supabase!;
-  const { docs, expenses } = useLedger.getState();
+  const { docs, expenses, checklist } = useLedger.getState();
   const wanted: { id: string; mime: string; path: string }[] = [];
   for (const d of Object.values(docs) as DocFile[]) if (!d.deleted && d.remotePath) wanted.push({ id: d.fileId ?? d.id, mime: d.mime, path: d.remotePath });
   for (const e of Object.values(expenses) as Expense[])
     if (!e.deleted && e.receiptPath && !e.receiptPath.startsWith('local:')) wanted.push({ id: `rcpt-${e.id}`, mime: 'image/jpeg', path: e.receiptPath });
+  for (const c of Object.values(checklist) as ChecklistMark[])
+    if (!c.deleted && c.fileId && c.receiptPath && !c.receiptPath.startsWith('local:')) wanted.push({ id: c.fileId, mime: 'image/jpeg', path: c.receiptPath });
   for (const w of wanted) {
     const f = localFile(w.id, w.mime);
     if (f.exists) continue;

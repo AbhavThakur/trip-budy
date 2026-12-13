@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { balances, formatMoney, settleUp, toMinor } from '../src/lib/money.ts';
-import { localTime, nowAndNext, stopsForDay, tripPhase } from '../src/lib/time.ts';
+import { formatDriverDayShare, localTime, nowAndNext, stopsForDay, tripPhase } from '../src/lib/time.ts';
 
 const vietnam = JSON.parse(readFileSync(new URL('../src/data/trips/vietnam-2026.json', import.meta.url), 'utf8'));
 const decimalsFor = (c) => (c === 'VND' ? 0 : 2);
@@ -342,4 +342,67 @@ test('account notes respect private vs family scope per viewer', () => {
   assert.equal(aanyaView.length, 2);
   assert.equal(abhavView.length, 1);
   assert.equal(abhavView[0].id, 'n-fam');
+});
+
+import { outfitMarkId, resolveDayOutfits } from '../src/lib/outfits.ts';
+import { poseCustomMarkId, poseDoneMarkId, resolvePoses } from '../src/lib/poses.ts';
+
+test('driver itinerary format is bilingual, road-only and maps-linked', () => {
+  const msg = formatDriverDayShare(vietnam, 3);
+  assert.match(msg, /Xin chào bác tài/);
+  assert.match(msg, /Delicate Hotel/);
+  assert.match(msg, /maps\.google\.com\/\?q=/);
+  assert.ok(!msg.includes('VietJet'), 'flights must not clutter driver message');
+  assert.ok(!msg.includes('Check in ·'), 'admin check-in card excluded');
+});
+
+test('per-day outfits merge default capsule outfits with synced traveler updates', () => {
+  const day1 = vietnam.days.find((d) => d.index === 1);
+  const marks = {
+    [outfitMarkId('vietnam-2026', 1, 'aanya')]: {
+      id: outfitMarkId('vietnam-2026', 1, 'aanya'),
+      tripId: 'vietnam-2026',
+      itemId: 'outfit:1',
+      travelerId: 'aanya',
+      done: true,
+      title: 'Beige linen co-ord + white sneakers',
+      updatedAt: '2026-12-03T04:00:00Z',
+    },
+  };
+  const outfits = resolveDayOutfits(vietnam, day1, marks);
+  const abhav = outfits.find((o) => o.traveler.id === 'abhav');
+  const aanya = outfits.find((o) => o.traveler.id === 'aanya');
+  assert.ok(abhav && abhav.isDefault && abhav.outfit.includes('HOKA Bondi 9'));
+  assert.ok(aanya && !aanya.isDefault && aanya.done && aanya.outfit.includes('Beige linen'));
+});
+
+test('photo poses merge curated spots, custom uploads and shot status', () => {
+  const firstPose = vietnam.poses[0];
+  const marks = {
+    [poseDoneMarkId('vietnam-2026', firstPose.id)]: {
+      id: poseDoneMarkId('vietnam-2026', firstPose.id),
+      tripId: 'vietnam-2026',
+      itemId: `posedone:${firstPose.id}`,
+      travelerId: '',
+      done: true,
+      updatedAt: '2026-12-03T04:00:00Z',
+    },
+    [poseCustomMarkId('vietnam-2026', 'ps-custom1')]: {
+      id: poseCustomMarkId('vietnam-2026', 'ps-custom1'),
+      tripId: 'vietnam-2026',
+      itemId: 'posecustom:ps-custom1',
+      travelerId: '',
+      done: true,
+      title: 'Dragon Bridge night selfie',
+      category: 'family',
+      dayIndex: 2,
+      place: 'East bank pier',
+      updatedAt: '2026-12-03T05:00:00Z',
+      updatedBy: 'abhav',
+    },
+  };
+  const list = resolvePoses(vietnam, marks);
+  assert.equal(list.length, vietnam.poses.length + 1);
+  assert.ok(list.find((p) => p.id === firstPose.id)?.shot);
+  assert.ok(list.find((p) => p.id === 'ps-custom1')?.custom);
 });

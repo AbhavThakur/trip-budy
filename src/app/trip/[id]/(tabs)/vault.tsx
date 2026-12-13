@@ -8,6 +8,7 @@ import { localDate, shortDate } from '@/lib/time';
 import { call, openNavigation, useMe } from '@/lib/trip';
 import { ImportSheet } from '@/components/import-sheet';
 import { resolveNotes } from '@/lib/notes';
+import { resolvePoses } from '@/lib/poses';
 import { resolveShopping } from '@/lib/shopping';
 import { attachDocument, pickManyDocuments, useVaultLock, type PickedFile } from '@/lib/vault';
 import { liveRows, useLedger } from '@/store/ledger';
@@ -38,6 +39,7 @@ export default function Vault() {
   const files = useMemo(() => liveRows(docsRec, trip.id), [docsRec, trip.id]);
   const shopItems = useMemo(() => resolveShopping(trip, marksRec), [trip, marksRec]);
   const notesCount = useMemo(() => resolveNotes(trip, marksRec, me?.id).length, [trip, marksRec, me?.id]);
+  const posesList = useMemo(() => resolvePoses(trip, marksRec), [trip, marksRec]);
   const [view, setView] = useState<'mine' | 'group' | 'all'>('mine');
   const [who, setWho] = useState<string>('all');
   const lock = useVaultLock();
@@ -91,6 +93,17 @@ export default function Vault() {
           <Txt v="h3">Notes & saved links</Txt>
           <Txt v="small" color={colors.textDim}>
             {notesCount ? `${notesCount} saved · family & personal to ${me?.shortName ?? 'you'}` : `Save links, shop finds & personal reminders for ${me?.shortName ?? 'your account'}`}
+          </Txt>
+        </View>
+        <Icon name="chevron-forward" size={16} color={colors.textDim} />
+      </Pressable>
+
+      <Pressable onPress={() => router.push(`/trip/${trip.id}/poses`)} style={({ pressed }) => [{ marginTop: space.sm, padding: space.md, borderRadius: radius.lg, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, flexDirection: 'row', alignItems: 'center', gap: space.md, opacity: pressed ? 0.8 : 1 }]}>
+        <Icon name="camera" color={colors.rose} size={24} />
+        <View style={{ flex: 1 }}>
+          <Txt v="h3">Photo poses & spots</Txt>
+          <Txt v="small" color={colors.textDim}>
+            {posesList.length} couple, family & parent pose ideas · add your own photos
           </Txt>
         </View>
         <Icon name="chevron-forward" size={16} color={colors.textDim} />

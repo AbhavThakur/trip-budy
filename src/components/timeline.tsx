@@ -1,16 +1,20 @@
+import * as Clipboard from 'expo-clipboard';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Linking, Pressable, ScrollView, View } from 'react-native';
+import { Linking, Pressable, ScrollView, Share, View } from 'react-native';
 import Animated, { FadeIn, LinearTransition } from 'react-native-reanimated';
 
 import { categoryStyle, colors, radius, space } from '@/theme';
-import { durationLabel, flightDuration, localTime, nowAndNext, shortDate, tripPhase, zonedIso } from '@/lib/time';
+import { success, tap } from '@/lib/haptics';
+import { resolveDayOutfits } from '@/lib/outfits';
+import { durationLabel, flightDuration, formatDriverDayShare, formatFamilyDayShare, localTime, nowAndNext, shortDate, stopsForDay, tripPhase, zonedIso } from '@/lib/time';
 import { resolveShopping } from '@/lib/shopping';
-import { openNavigation, passKey } from '@/lib/trip';
+import { openNavigation, passKey, useMe } from '@/lib/trip';
 import { useLedger } from '@/store/ledger';
 import type { Day, Flight, Stop, Trip } from '@/types/trip';
 
-import { Card, Icon, IconButton, Pill, Row, StatusBadge, Txt, type IconName } from './ui';
+import { OutfitSheet } from './outfit-sheet';
+import { Button, Card, Icon, IconButton, Pill, Row, Sheet, StatusBadge, Txt, type IconName } from './ui';
 
 export function useNow(intervalMs = 30000) {
   const [now, setNow] = useState(() => new Date());
@@ -254,6 +258,9 @@ export function StopRow({ trip, stop, last, isNow, onDelete }: { trip: Trip; sto
                 {stop.category === 'shopping' && (
                   <Pill small icon="bag-handle" label="Shopping guide" color={colors.violet} onPress={() => router.push(`/trip/${trip.id}/shopping`)} />
                 )}
+                {stop.tips?.some((t) => t.kind === 'photo') && (
+                  <Pill small icon="camera" label="Pose ideas" color={colors.rose} onPress={() => router.push(`/trip/${trip.id}/poses`)} />
+                )}
                 <Pill
                   small
                   icon="bookmark-outline"
@@ -282,11 +289,23 @@ const TIP_ICON: Record<string, IconName> = { senior: 'accessibility', insider: '
 
 export function DayHeader({ trip, day, onShare }: { trip: Trip; day: Day; onShare: () => void }) {
   const stay = trip.stays.find((s) => s.id === day.stayId);
+  const me = useMe(trip);
   const marks = useLedger((st) => st.checklist);
+  const [outfitOpen, setOutfitOpen] = useState(false);
+  const [shareMode, setShareMode] = useState<'driver' | 'family' | null>(null);
+
   const dayPasses = (trip.passes ?? []).filter((p) => p.dayIndex === day.index && p.buy !== 'free');
   const toBook = dayPasses.filter((p) => (p.buy === 'online' || p.buy === 'gate') && !marks[passKey(trip.id, p.id)]?.done).length;
   const dayShop = resolveShopping(trip, marks).filter((i) => i.verdict !== 'skip' && i.spots.some((sp) => sp.dayIndex === day.index));
   const shopLeft = dayShop.filter((i) => !i.picked).length;
+
+  const dayOutfits = resolveDayOutfits(trip, day, marks);
+  const myOutfit = dayOutfits.find((o) => o.traveler.id === me?.id) ?? dayOutfits[0];
+  const outfitCount = dayOutfits.filter((o) => o.outfit.trim().length > 0).length;
+  const hasRoadStops = stopsForDay(trip, day).some((s) => s.category !== 'flight' && !s.ref);
+
+  const shareText = shareMode === 'driver' ? formatDriverDayShare(trip, day.index) : shareMode === 'family' ? formatFamilyDayShare(trip, day.index) : '';
+
   return (
     <View style={{ paddingHorizontal: space.lg, marginTop: space.lg, marginBottom: space.md }}>
       <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
@@ -304,7 +323,29 @@ export function DayHeader({ trip, day, onShare }: { trip: Trip; day: Day; onShar
             </Txt>
           )}
         </View>
-        <IconButton icon="logo-whatsapp" onPress={onShare} color={colors.emerald} label="Share day" />
+        <Row gap={6}>
+          {hasRoadStops && (
+            <IconButton
+              icon="car"
+              onPress={() => {
+                tap();
+                setShareMode('driver');
+              }}
+              color={colors.sky}
+              label="Share route with driver"
+            />
+          )}
+          <IconButton
+            icon="logo-whatsapp"
+            onPress={() => {
+              tap();
+              if (onShare && !hasRoadStops) onShare();
+              else setShareMode('family');
+            }}
+            color={colors.emerald}
+            label="Share day"
+          />
+        </Row>
       </Row>
       {stay && (
         <Row gap={6} style={{ marginTop: space.sm }}>
@@ -314,6 +355,21 @@ export function DayHeader({ trip, day, onShare }: { trip: Trip; day: Day; onShar
           </Txt>
         </Row>
       )}
+      <Pressable
+        onPress={() => {
+          tap();
+          setOutfitOpen(true);
+        }}
+        style={{ marginTop: space.sm, padding: space.sm, borderRadius: radius.md, backgroundColor: myOutfit?.outfit ? colors.surface : colors.surface2, borderWidth: 1, borderColor: colors.border, flexDirection: 'row', alignItems: 'center', gap: space.sm }}>
+        <Icon name="shirt" size={16} color={colors.rose} />
+        <Txt v="small" style={{ flex: 1 }} numberOfLines={1} color={myOutfit?.outfit ? colors.text : colors.textDim}>
+          {myOutfit?.outfit ? `${me?.shortName ?? 'Outfit'}: ${myOutfit.outfit}` : `Add ${me?.shortName ?? 'your'} Day ${day.index} outfit & photo`}
+        </Txt>
+        <Txt v="small" color={colors.rose} style={{ fontWeight: '700', fontSize: 11 }}>
+          {outfitCount}/{trip.travelers.length}
+        </Txt>
+        <Icon name="chevron-forward" size={14} color={colors.textDim} />
+      </Pressable>
       {dayPasses.length > 0 && (
         <Pressable onPress={() => router.push(`/trip/${trip.id}/tickets`)} style={{ marginTop: space.sm, padding: space.sm, borderRadius: radius.md, backgroundColor: toBook ? colors.goldSoft : colors.surface, flexDirection: 'row', alignItems: 'center', gap: space.sm }}>
           <Icon name="ticket" size={16} color={colors.gold} />
@@ -348,6 +404,64 @@ export function DayHeader({ trip, day, onShare }: { trip: Trip; day: Day; onShar
           </Txt>
         </Row>
       ))}
+      <OutfitSheet trip={trip} day={day} visible={outfitOpen} onClose={() => setOutfitOpen(false)} />
+      <Sheet visible={Boolean(shareMode)} onClose={() => setShareMode(null)} title={`Share Day ${day.index}`}>
+        <View style={{ gap: space.md }}>
+          <Row style={{ backgroundColor: colors.surface, borderRadius: radius.pill, padding: 4 }} gap={4}>
+            {(
+              [
+                ['driver', 'car', 'Driver Route (VI + EN)'],
+                ['family', 'people', 'Family WhatsApp'],
+              ] as const
+            ).map(([m, icon, label]) => (
+              <Pressable
+                key={m}
+                onPress={() => {
+                  tap();
+                  setShareMode(m);
+                }}
+                style={{
+                  flex: 1,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 6,
+                  paddingVertical: 8,
+                  borderRadius: radius.pill,
+                  backgroundColor: shareMode === m ? colors.gold : 'transparent',
+                }}>
+                <Icon name={icon} size={14} color={shareMode === m ? colors.bg : colors.textDim} />
+                <Txt v="small" style={{ fontWeight: '700', fontSize: 12 }} color={shareMode === m ? colors.bg : colors.textDim}>
+                  {label}
+                </Txt>
+              </Pressable>
+            ))}
+          </Row>
+          <View style={{ padding: space.md, borderRadius: radius.md, backgroundColor: colors.bg, borderWidth: 1, borderColor: colors.border }}>
+            <Txt v="small" color={colors.textDim} selectable>
+              {shareText}
+            </Txt>
+          </View>
+          <Row>
+            <Button
+              kind="ghost"
+              label="Copy text"
+              icon="copy-outline"
+              onPress={async () => {
+                await Clipboard.setStringAsync(shareText);
+                success();
+              }}
+              style={{ flex: 1 }}
+            />
+            <Button
+              label={shareMode === 'driver' ? 'Send to Driver' : 'Share'}
+              icon="logo-whatsapp"
+              onPress={() => void Share.share({ message: shareText })}
+              style={{ flex: 1 }}
+            />
+          </Row>
+        </View>
+      </Sheet>
     </View>
   );
 }
