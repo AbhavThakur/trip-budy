@@ -7,7 +7,7 @@ import { AddStopSheet } from '@/components/add-stop';
 import { DayHeader, DayPills, NowNextHud, StopRow, useNow } from '@/components/timeline';
 import { JoinedStack, MeChip, useJoinStates, useOpenWhoAmI } from '@/components/identity';
 import { SyncLine } from '@/components/sync-dot';
-import { Card, IconButton, Pill, Ring, Row, Txt } from '@/components/ui';
+import { Card, Icon, IconButton, Pill, Ring, Row, Txt } from '@/components/ui';
 import { clockIn, nowAndNext, stopsForDay, todayIn, tripPhase } from '@/lib/time';
 import { shareDay, useReadiness } from '@/lib/trip';
 import { useTripId } from '@/lib/trip-context';
@@ -95,6 +95,20 @@ export default function Expedition() {
             </Row>
           </Card>
         </Row>
+        <Card onPress={() => router.push(`/trip/${trip.id}/flow`)} style={{ marginTop: space.sm, padding: space.md }}>
+          <Row style={{ justifyContent: 'space-between' }}>
+            <Row gap={space.sm} style={{ flex: 1 }}>
+              <Icon name="git-network-outline" size={18} color={colors.emerald} />
+              <View style={{ flex: 1 }}>
+                <Txt v="h3">Trip Flow</Txt>
+                <Txt v="small" color={colors.textDim} numberOfLines={1} style={{ fontSize: 11 }}>
+                  {trip.days.map((d) => `D${d.index}`).join(' → ')} · Offline route diagram
+                </Txt>
+              </View>
+            </Row>
+            <Icon name="chevron-forward" size={16} color={colors.textDim} />
+          </Row>
+        </Card>
       </View>
 
       <View style={{ marginTop: space.xl }}>

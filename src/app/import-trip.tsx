@@ -23,8 +23,12 @@ const AI_PROMPT = `You are a trip planner. Read the tickets, bookings and itiner
    "depart": "2027-01-03T09:00:00+05:30", "arrive": "2027-01-03T14:30:00+07:00", "cabinKg": 7, "checkinKg": 20, "status": "confirmed",
    "bookings": [ { "pnr": "", "travelerIds": ["abhav"] } ] } ],
  "stays": [ { "id": "s1", "kind": "hotel", "name": "", "city": "", "address": "", "lat": 0, "lng": 0,
-   "checkIn": "2027-01-03T14:00:00+07:00", "checkOut": "2027-01-06T11:00:00+07:00", "rooms": [], "status": "confirmed" } ],
- "days": [ { "index": 1, "date": "2027-01-03", "title": "Arrive Bangkok", "stops": [
+   "checkIn": "2027-01-03T14:00:00+07:00", "checkOut": "2027-01-06T11:00:00+07:00", "rooms": [], "status": "confirmed",
+   "options": [ { "name": "", "tier": "Budget|Mid-Range", "priceRange": "", "note": "", "warning": "", "links": [ { "label": "Official", "url": "https://..." } ] } ] } ],
+ "days": [ { "index": 1, "date": "2027-01-03", "title": "Arrive Bangkok",
+   "weatherInfo": { "place": "", "tempMinC": 22, "tempMaxC": 31, "condition": "", "rainNote": "", "icon": "sunny|partly-sunny|cloudy|rainy|moon", "packTip": "" },
+   "videos": [ { "title": "", "channel": "", "duration": "", "note": "", "url": "https://..." } ],
+   "stops": [
    { "id": "d1-1", "start": "2027-01-03T17:00:00+07:00", "title": "Dinner at …", "category": "food|sight|shopping|transit|activity", "lat": 0, "lng": 0, "address": "", "notes": "" } ] } ],
  "emergency": [ { "id": "e1", "kind": "police|ambulance|fire|embassy|hospital|insurance|other", "label": "Police", "phone": "191", "status": "verify" } ],
  "checklist": [ { "id": "before", "title": "Before you go", "items": [ { "id": "b1", "text": "Passports valid", "perTraveler": true } ] } ]

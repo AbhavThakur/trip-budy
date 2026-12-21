@@ -77,6 +77,17 @@ export interface Room {
   priceLocal?: number;
 }
 
+export interface StayOption {
+  name: string;
+  tier: string;
+  priceRange: string;
+  note?: string;
+  warning?: string;
+  links: { label: string; url: string }[];
+  lat?: number;
+  lng?: number;
+}
+
 export interface Stay {
   id: ID;
   kind: 'hotel' | 'cruise' | 'homestay';
@@ -94,6 +105,7 @@ export interface Stay {
   payment?: string;
   cancellation?: string;
   notes?: string;
+  options?: StayOption[];
   status: DataStatus;
 }
 
@@ -132,12 +144,32 @@ export interface Stop {
   ref?: { type: 'flight' | 'stay-in' | 'stay-out'; id: ID };
 }
 
+export interface WeatherInfo {
+  place: string;
+  tempMinC: number;
+  tempMaxC: number;
+  condition: string;
+  rainNote?: string;
+  icon: 'sunny' | 'partly-sunny' | 'cloudy' | 'rainy' | 'moon';
+  packTip: string;
+}
+
+export interface DayVideo {
+  title: string;
+  channel: string;
+  duration?: string;
+  note?: string;
+  url: string;
+}
+
 export interface Day {
   index: number;
   date: string;
   title: string;
   subtitle?: string;
   weather?: string;
+  weatherInfo?: WeatherInfo;
+  videos?: DayVideo[];
   stayId?: ID;
   highlights?: string[];
   /** optional pre-loaded outfit ideas keyed by traveler id */

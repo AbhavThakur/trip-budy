@@ -12,6 +12,7 @@ import { useLedger } from '@/store/ledger';
 import { colors, radius, space } from '@/theme';
 import type { Day, Trip } from '@/types/trip';
 
+import { DayVideosBlock, WeatherStrip } from './day-extras';
 import { Avatar, Button, Icon, IconButton, Pill, Row, SectionTitle, Sheet, Txt } from './ui';
 import { Zoomable } from './zoomable';
 
@@ -84,6 +85,10 @@ export function OutfitSheet({ trip, day, visible, onClose }: { trip: Trip; day: 
 
   return (
     <Sheet visible={visible} onClose={onClose} title={`Day ${day.index} Outfits · ${shortDate(day.date)}`}>
+      <View style={{ marginBottom: space.md }}>
+        <WeatherStrip day={day} compact />
+        <DayVideosBlock videos={day.videos} label="See how this day looks" />
+      </View>
       {mine && (
         <View style={{ gap: space.md }}>
           <Row style={{ justifyContent: 'space-between' }}>

@@ -1,8 +1,8 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { View } from 'react-native';
+import { Linking, View } from 'react-native';
 
 import { Screen } from '@/components/screen';
-import { Button, Card, Icon, KeyValue, Row, StatusBadge, Txt } from '@/components/ui';
+import { Button, Card, Icon, KeyValue, Pill, Row, StatusBadge, Txt } from '@/components/ui';
 import { formatMoney } from '@/lib/money';
 import { localTime, shortDate } from '@/lib/time';
 import { call, openNavigation, travelerName } from '@/lib/trip';
@@ -82,6 +82,58 @@ export default function Stays() {
             <Txt v="small" color={colors.textDim} style={{ marginTop: space.sm }}>
               {s.notes}
             </Txt>
+          )}
+          {s.options && s.options.length > 0 && (
+            <View style={{ marginTop: space.md, gap: space.sm }}>
+              <Txt v="tiny" color={colors.gold}>
+                Shortlisted options to book
+              </Txt>
+              {s.options.map((opt) => (
+                <View
+                  key={opt.name}
+                  style={{
+                    padding: space.md,
+                    borderRadius: 12,
+                    backgroundColor: colors.bg,
+                    borderWidth: 1,
+                    borderColor: colors.border,
+                    gap: 4,
+                  }}>
+                  <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start' }} gap={space.sm}>
+                    <Txt v="h3" style={{ flex: 1 }}>
+                      {opt.name}
+                    </Txt>
+                    <Txt v="tiny" color={colors.sky}>
+                      {opt.tier}
+                    </Txt>
+                  </Row>
+                  <Txt v="small" color={colors.emerald} style={{ fontWeight: '700' }}>
+                    {opt.priceRange}
+                  </Txt>
+                  {opt.note && (
+                    <Txt v="small" color={colors.textDim}>
+                      {opt.note}
+                    </Txt>
+                  )}
+                  {opt.warning && (
+                    <Row gap={6} style={{ alignItems: 'flex-start', marginTop: 2 }}>
+                      <Icon name="warning-outline" size={14} color={colors.gold} />
+                      <Txt v="small" color={colors.gold} style={{ flex: 1 }}>
+                        {opt.warning}
+                      </Txt>
+                    </Row>
+                  )}
+                  <Row style={{ flexWrap: 'wrap', marginTop: 4 }} gap={6}>
+                    {opt.links.map((lk) => (
+                      <Pill key={lk.url} small icon="open-outline" label={lk.label} color={colors.sky} onPress={() => void Linking.openURL(lk.url)} />
+                    ))}
+                    {opt.lat != null && opt.lng != null && (
+                      <Pill small icon="navigate" label="Map" onPress={() => void openNavigation({ lat: opt.lat, lng: opt.lng, title: opt.name })} />
+                    )}
+                  </Row>
+                </View>
+              ))}
+            </View>
           )}
           <Row style={{ marginTop: space.md }}>
             <Button kind="ghost" label="Navigate" icon="navigate" onPress={() => openNavigation(s)} style={{ flex: 1 }} />

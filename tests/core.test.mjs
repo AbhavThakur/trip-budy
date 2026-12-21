@@ -6,6 +6,7 @@ import { balances, formatMoney, settleUp, toMinor } from '../src/lib/money.ts';
 import { formatDriverDayShare, localTime, nowAndNext, stopsForDay, tripPhase } from '../src/lib/time.ts';
 
 const vietnam = JSON.parse(readFileSync(new URL('../src/data/trips/vietnam-2026.json', import.meta.url), 'utf8'));
+const valparai = JSON.parse(readFileSync(new URL('../src/data/trips/valparai-2026.json', import.meta.url), 'utf8'));
 const decimalsFor = (c) => (c === 'VND' ? 0 : 2);
 
 const exp = (o) => ({ tripId: 't', updatedAt: '2026-12-04T00:00:00Z', category: 'food', title: 'x', spentAt: '2026-12-04', ...o });
@@ -405,4 +406,27 @@ test('photo poses merge curated spots, custom uploads and shot status', () => {
   assert.equal(list.length, vietnam.poses.length + 1);
   assert.ok(list.find((p) => p.id === firstPose.id)?.shot);
   assert.ok(list.find((p) => p.id === 'ps-custom1')?.custom);
+});
+
+test('valparai-2026 trip follows schema, IST offsets, and placeholder/verify status rules', () => {
+  assert.equal(valparai.id, 'valparai-2026');
+  assert.equal(valparai.startDate, '2026-12-26');
+  assert.equal(valparai.endDate, '2026-12-30');
+  assert.equal(valparai.days.length, 5);
+  assert.equal(valparai.travelers.length, 2);
+  assert.ok(valparai.stays.every((s) => s.status === 'placeholder'), 'unbooked stays must be placeholder');
+  assert.ok(valparai.passes.every((p) => p.status === 'verify'), 'unverified fees/windows must be verify');
+  assert.ok(valparai.docSlots.some((d) => d.id === 'vp-doc-epass'));
+  assert.ok(valparai.openQuestions.length >= 4);
+  assert.ok(valparai.days.every((d) => d.weatherInfo && d.weatherInfo.packTip.length > 0), 'every day needs weatherInfo + packTip');
+  const videoCount = valparai.days.reduce((n, d) => n + (d.videos?.length ?? 0), 0);
+  assert.equal(videoCount, 13, 'expected all 13 curated route videos');
+  for (const d of valparai.days) {
+    const stops = stopsForDay(valparai, d);
+    const times = stops.filter((s) => s.start).map((s) => {
+      assert.ok(s.start.endsWith('+05:30'), `expected IST offset on ${s.id}: ${s.start}`);
+      return Date.parse(s.start);
+    });
+    assert.deepEqual(times, [...times].sort((a, b) => a - b), `day ${d.index} stops must be sorted`);
+  }
 });

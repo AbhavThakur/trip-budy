@@ -59,6 +59,14 @@ Offline-first Android app for family trips. Expo SDK 58, Expo Router, Zustand + 
 - Money: integer minor units + currency + `inrPerUnit` frozen at entry. Never floats for stored amounts.
 - Never commit secrets, booking PINs, or document files. Passport / visa / insurance numbers go ONLY in `scripts/seed/private.local.mjs` (gitignored); the generated `src/data/trips/vietnam-2026.json` is gitignored for the same reason. Documents are uploaded at runtime into the private bucket.
 
+## New trip authoring standard (every future trip)
+When adding any new trip seed (`scripts/seed/<trip>.core.mjs` → `scripts/import-trips.mjs` → `src/data/index.ts`), always include:
+- `weatherInfo` on every `Day` (`place`, `tempMinC`, `tempMaxC`, `condition`, `rainNote`, `icon`, `packTip`) + practical `defaultOutfits` — rendered automatically by `WeatherStrip` on Expedition, Outfit Sheet, and Trip Flow.
+- `videos` on days where route/place previews exist (`title`, `channel`, `duration`, `note`, `https://` `url`) — rendered automatically by `DayVideosBlock`.
+- `stays[].options` on unbooked stays (`status: "placeholder"`) with location-first hotel shortlist, price range, warnings (parking, network, surcharges), phone, and official/booking links — rendered automatically on Stays and Trip Flow.
+- Verified `lat`/`lng` on stops & stays so both **Radar** and **Live Trip Flow** (`src/app/trip/[id]/flow.tsx`) plot and animate automatically (optional custom illustrated SVG loop per trip id).
+- `passes`, `docSlots`, `checklist`, `budget`, `offlineRegions`, and `openQuestions`, plus a schema/IST/sorting test in `tests/core.test.mjs`.
+
 ## Sync rules
 - Shared mutable data must be a ledger row (own id + updatedAt), never a field inside the trip document — otherwise offline edits overwrite each other.
 - Deletes are soft (`deleted: true`).

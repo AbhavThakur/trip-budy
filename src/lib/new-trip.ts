@@ -178,10 +178,11 @@ function normalizeUnsafe(raw: unknown): { trip?: Trip; error?: string } {
     p.color ??= PALETTE[k % PALETTE.length];
     ids.add(String(p.id));
   });
-  for (const d of t.days as { index?: number; date?: string; title?: string; stops?: Record<string, unknown>[] }[]) {
+  for (const d of t.days as { index?: number; date?: string; title?: string; videos?: unknown; stops?: Record<string, unknown>[] }[]) {
     if (typeof d?.index !== 'number' || !d?.date || !isYmd(d.date)) throw new Error('Every day needs "index" and a valid "date".');
     d.title ??= `Day ${d.index}`;
     if (!Array.isArray(d.stops)) d.stops = [];
+    if (d.videos != null && !Array.isArray(d.videos)) delete d.videos;
     for (const st of d.stops) {
       if (!st?.id || !st?.title) throw new Error(`A stop on day ${d.index} needs an "id" and a "title".`);
       st.category ??= 'activity';
@@ -207,6 +208,7 @@ function normalizeUnsafe(raw: unknown): { trip?: Trip; error?: string } {
     h.city ??= '';
     h.lat ??= 0;
     h.lng ??= 0;
+    if (h.options != null && !Array.isArray(h.options)) delete h.options;
     h.status ??= 'verify';
   }
   for (const e of arr('emergency')) {

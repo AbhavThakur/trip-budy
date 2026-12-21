@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { vietnamCore, hotelRenames, extraPhrases, defaultDayOutfits } from './seed/vietnam.core.mjs';
+import { valparaiCore } from './seed/valparai.core.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const legacyDir = path.resolve(root, 'scripts/seed/legacy');
@@ -222,6 +223,7 @@ const pair = [
 
 const trips = [
   buildVietnam(),
+  structuredClone(valparaiCore),
   buildIndian({ file: 'hampi-2026.json', id: 'hampi-2026', title: 'Hampi', subtitle: 'Boulders, ruins & the Tungabhadra', startDate: '2026-10-02', travelers: pair, cover: { from: '#78350F', to: '#111827', accent: '#FBBF24' }, emblem: '◆' }),
   buildIndian({ file: 'chikmagalur.json', id: 'chikmagalur-2026', title: 'Chikmagalur', subtitle: 'Coffee estates & Mullayanagiri', startDate: '2026-09-12', travelers: pair, cover: { from: '#064E3B', to: '#111827', accent: '#34D399' }, emblem: '▲' }),
 ];

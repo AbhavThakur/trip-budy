@@ -255,7 +255,8 @@ export default function Radar() {
               {mode.kind === 'near' ? (here ? `${pins.length} places near you` : 'Turn on location') : mode.kind === 'day' ? `${pins.length} stops · Day ${mode.index}` : `${pins.length} places`}
             </Txt>
           </View>
-          <Row>
+          <Row gap={6}>
+            <Pill small icon="git-network-outline" label="Flow" color={colors.emerald} onPress={() => router.push(`/trip/${trip.id}/flow`)} />
             <IconButton icon={offline.done ? 'cloud-done' : 'cloud-download-outline'} color={offline.done ? colors.emerald : colors.gold} onPress={() => setOfflineOpen(true)} label="Offline maps" />
           </Row>
         </Row>

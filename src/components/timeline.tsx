@@ -13,6 +13,7 @@ import { openNavigation, passKey, useMe } from '@/lib/trip';
 import { useLedger } from '@/store/ledger';
 import type { Day, Flight, Stop, Trip } from '@/types/trip';
 
+import { DayVideosBlock, WeatherStrip } from './day-extras';
 import { OutfitSheet } from './outfit-sheet';
 import { Button, Card, Icon, IconButton, Pill, Row, Sheet, StatusBadge, Txt, type IconName } from './ui';
 
@@ -312,7 +313,6 @@ export function DayHeader({ trip, day, onShare }: { trip: Trip; day: Day; onShar
         <View style={{ flex: 1 }}>
           <Txt v="tiny" color={colors.gold}>
             {shortDate(day.date)}
-            {day.weather ? ` · ${day.weather}` : ''}
           </Txt>
           <Txt v="h2" style={{ marginTop: 2 }}>
             {day.title}
@@ -347,6 +347,7 @@ export function DayHeader({ trip, day, onShare }: { trip: Trip; day: Day; onShar
           />
         </Row>
       </Row>
+      <WeatherStrip day={day} />
       {stay && (
         <Row gap={6} style={{ marginTop: space.sm }}>
           <Icon name="bed-outline" size={14} color={colors.sky} />
@@ -394,6 +395,7 @@ export function DayHeader({ trip, day, onShare }: { trip: Trip; day: Day; onShar
           <Icon name="chevron-forward" size={14} color={colors.textDim} />
         </Pressable>
       )}
+      <DayVideosBlock videos={day.videos} />
       {day.highlights?.map((h, i) => (
         <Row key={i} gap={6} style={{ marginTop: 4, alignItems: 'flex-start' }}>
           <Txt v="small" color={colors.gold}>
