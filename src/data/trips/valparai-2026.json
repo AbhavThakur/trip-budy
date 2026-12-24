@@ -6,8 +6,8 @@
   "destination": "Valparai, Athirappilly & Coimbatore (TN / KL)",
   "country": "India",
   "flag": "🇮🇳",
-  "startDate": "2026-12-26",
-  "endDate": "2026-12-30",
+  "startDate": "2026-12-27",
+  "endDate": "2026-12-31",
   "timezone": "Asia/Kolkata",
   "homeTimezone": "Asia/Kolkata",
   "speechLocale": "ta-IN",
@@ -52,185 +52,72 @@
     {
       "id": "valparai-stay",
       "kind": "hotel",
-      "name": "Valparai Stay (TBD — book first!)",
+      "name": "Hills View Stay",
       "city": "Valparai",
-      "address": "Sholayar Tea Estate / Valparai, Coimbatore District, Tamil Nadu 642124",
-      "lat": 10.32,
-      "lng": 76.95,
-      "checkIn": "2026-12-26T16:30:00+05:30",
-      "checkOut": "2026-12-28T07:30:00+05:30",
+      "address": "Opp. CSI Church, 9/85, Main Road, Valparai, Tamil Nadu 642127",
+      "phone": "+91 94430 11017",
+      "lat": 10.3269,
+      "lng": 76.9512,
+      "checkIn": "2026-12-27T16:30:00+05:30",
+      "checkOut": "2026-12-29T07:30:00+05:30",
       "rooms": [
         {
-          "type": "Double room (free cancellation + gated parking)",
+          "type": "Double room (₹1,200/night × 2 nights)",
           "guests": 2,
           "travelerIds": [
             "aanya",
             "abhav"
-          ]
+          ],
+          "priceLocal": 2400
         }
       ],
-      "payment": "Est. ₹2,200–₹8,500+/night (Dec 26–28 peak)",
-      "cancellation": "Book free cancellation with gated car parking",
-      "notes": "Valparai town center is 97% sold out online (Dec 26–28) — call the local stays below directly first! Generate your free TN e-Pass QR at tnepass.tn.gov.in once confirmed.",
-      "options": [
-        {
-          "name": "JBR Lodge (Call/WA first)",
-          "tier": "Town Center · 4.5★",
-          "priceRange": "From ~₹1,500/night (Non-AC — verify live)",
-          "note": "Gandhi Statue Main Rd · Call +91 94434 20476 / 04253-295476 for Dec 26–28 offline rooms.",
-          "lat": 10.3269,
-          "lng": 76.9512,
-          "links": [
-            {
-              "label": "JBR Groups",
-              "url": "https://jbrgroups.com/jbr-lodge"
-            }
-          ]
-        },
-        {
-          "name": "Vasu Inn / Saravana Grand / Green Hill",
-          "tier": "Town Budget · 3.9–4.1★",
-          "priceRange": "~₹1,660–₹2,350/night (call for cancellations)",
-          "note": "Free parking & Wi-Fi · Vasu Inn +91 96884 49999 · Saravana 04253 222 466 · Green Hill +91 94434 09589.",
-          "lat": 10.3269,
-          "lng": 76.9512,
-          "links": []
-        },
-        {
-          "name": "Sun home stay (Valparai Bus Stand)",
-          "tier": "ONLY Live Online · 4.4★",
-          "priceRange": "₹11,500 base (2 nights, Suite — 3 left)",
-          "note": "100m from Bus Stand · Free parking & Wi-Fi · Pay ₹750 online, balance at hotel.",
-          "warning": "Call 094453 92476 first to confirm GST + couple policy before paying ₹750 advance.",
-          "lat": 10.327,
-          "lng": 76.951,
-          "links": [
-            {
-              "label": "Info",
-              "url": "https://jbrgroups.com/sun-homestay/"
-            },
-            {
-              "label": "Book Live",
-              "url": "https://sun-home-stay--cottages--resorts-in-val.connectbooker.com/Securebookings/?hotelid=14263&checkinDay=26&checkinMonth=12&checkinYear=2026&nights=2&num-guests=2"
-            }
-          ]
-        },
-        {
-          "name": "Harris Holiday Inn / Sirukundra Bungalow",
-          "tier": "Mid / Heritage (Call)",
-          "priceRange": "~₹5,300–₹8,500/night (sold out online)",
-          "note": "Call Harris +91 94887 17744 or Sirukundra +91 94422 02001 (3 phone-only heritage rooms).",
-          "warning": "Sirukundra is a no-mobile-network zone — download offline maps & e-Pass beforehand!",
-          "lat": 10.32,
-          "lng": 76.95,
-          "links": [
-            {
-              "label": "Harris Site",
-              "url": "https://www.harrisholidayinn.com/"
-            },
-            {
-              "label": "Tea Bungalows",
-              "url": "https://teabungalows.com/book-now/"
-            }
-          ]
-        }
-      ],
-      "status": "placeholder"
+      "bookedVia": "Direct (WhatsApp / phone — pay at property)",
+      "payment": "Pay at stay: ₹2,400 total (₹1,200 × 2 nights, no advance)",
+      "cancellation": "No advance paid — confirm exact parking & hot water on arrival",
+      "notes": "Used on confirmed TN e-Pass (valid 27–29 Dec 2026). Opposite CSI Church in Valparai town center (landline 04253-222647). Keep M.J.P. Sons bill & e-Pass QR saved in Vault.",
+      "status": "confirmed"
     },
     {
       "id": "athirappilly-stay",
       "kind": "hotel",
-      "name": "Athirappilly Resort (TBD — book first!)",
-      "city": "Athirappilly",
-      "address": "Vettilappara, Athirappilly – Chalakudy Road, Thrissur District, Kerala 680724",
-      "lat": 10.287,
-      "lng": 76.5735,
-      "checkIn": "2026-12-28T13:00:00+05:30",
-      "checkOut": "2026-12-29T08:45:00+05:30",
+      "name": "Emerald Royal Residency",
+      "city": "Ezhattumugham / Athirappilly",
+      "address": "VI/61 D, Emerald Royal Residency, Munnoorppilly, Karukutty, Angamaly, Ernakulam, Kerala 683577",
+      "phone": "090374 13283",
+      "lat": 10.3072,
+      "lng": 76.4789,
+      "checkIn": "2026-12-29T13:00:00+05:30",
+      "checkOut": "2026-12-30T08:45:00+05:30",
       "rooms": [
         {
-          "type": "Double room (free cancellation + gated parking)",
+          "type": "Deluxe Suite (AC, Free Wi-Fi, Parking)",
           "guests": 2,
           "travelerIds": [
             "aanya",
             "abhav"
-          ]
+          ],
+          "priceLocal": 2145.68
         }
       ],
-      "payment": "Est. ₹1,575–₹2,732/night incl. tax (budget winners)",
-      "cancellation": "Book free cancellation with gated car parking",
-      "notes": "Stay on the Athirappilly–Vettilappara–Ezhattumugham line (0–15 km west of falls) right on Day 4 morning’s route to Thumboormuzhi.",
-      "options": [
-        {
-          "name": "Emerald Royal Residency",
-          "tier": "#1 Value · 4.8★ (188 rev)",
-          "priceRange": "₹2,144 total on Agoda (incl. tax + Free BF!)",
-          "note": "Ezhattumugham (right by Thumboormuzhi!) · Free parking & valet, Wi-Fi, AC · Free cancel ≤ Dec 26 · Phone 090374 13283.",
-          "lat": 10.3072,
-          "lng": 76.4789,
-          "links": [
-            {
-              "label": "Official Site",
-              "url": "http://www.emeraldroyalresidency.com/"
-            }
-          ]
-        },
-        {
-          "name": "Randukai Farm House",
-          "tier": "AC Villa · 8.1/10 (Clean 9.9)",
-          "priceRange": "₹2,625 total on Booking.com (incl. tax)",
-          "note": "Entire 1-BR AC villa · Free parking + EV charging · Free cancel ≤ Dec 27 · No card needed.",
-          "lat": 10.287,
-          "lng": 76.5735,
-          "links": [
-            {
-              "label": "Booking.com",
-              "url": "https://www.booking.com/hotel/in/randukai-farm-house.html?checkin=2026-12-28&checkout=2026-12-29&group_adults=2&no_rooms=1&group_children=0"
-            }
-          ]
-        },
-        {
-          "name": "Sreeja Myst / White Palace Homestay",
-          "tier": "Vettilappara · 4.2–4.8★",
-          "priceRange": "₹1,575 (White Palace) · ₹2,732 (Sreeja Myst)",
-          "note": "Sreeja Myst 088481 89345 (1,025 rev, free parking, elevator) · White Palace 097478 00737 (pool, free cancel ≤ Dec 26).",
-          "lat": 10.2858,
-          "lng": 76.5742,
-          "links": [
-            {
-              "label": "Sreeja Myst",
-              "url": "https://www.sreejamyst.com/"
-            }
-          ]
-        },
-        {
-          "name": "Dragster Homes (Chalakudy ultra-budget)",
-          "tier": "Ultra-Budget · 7.9/10",
-          "priceRange": "₹749 non-ref / ₹880 flex (incl. tax)",
-          "note": "30 km down on NH 544 · Free parking + EV · Free cancel ≤ Dec 23 on flex rate.",
-          "links": [
-            {
-              "label": "Booking.com",
-              "url": "https://www.booking.com/hotel/in/dragster-homes-chalakudi.html?checkin=2026-12-28&checkout=2026-12-29&group_adults=2&no_rooms=1&group_children=0"
-            }
-          ]
-        }
-      ],
-      "status": "placeholder"
+      "bookedVia": "Agoda (booking ID stored privately in Vault)",
+      "payment": "Paid ₹2,145.68 (₹1,978.18 + ₹167.50 tax · Room-only)",
+      "cancellation": "Free cancellation before 28 Dec 2026",
+      "notes": "4.8★ Google (189 rev). Free self + valet parking, 24-hr express check-in. Right beside Thumboormuzhi Dam & Hanging Bridge for Day 4 morning! Double-check breakfast status on emailed voucher PDF.",
+      "status": "confirmed"
     },
     {
       "id": "coimbatore-stay",
       "kind": "hotel",
-      "name": "Coimbatore Hotel (or Pollachi Wildlife Alt)",
+      "name": "Coimbatore Hotel (TBD — book today!)",
       "city": "Coimbatore",
-      "address": "Avinashi Road / Airport corridor, Coimbatore, Tamil Nadu",
-      "lat": 11.0168,
-      "lng": 77.0035,
-      "checkIn": "2026-12-29T14:30:00+05:30",
-      "checkOut": "2026-12-30T07:30:00+05:30",
+      "address": "Ram Nagar (Gokhale St / Ansari St), Coimbatore, Tamil Nadu 641009",
+      "lat": 11.012,
+      "lng": 76.96,
+      "checkIn": "2026-12-30T14:30:00+05:30",
+      "checkOut": "2026-12-31T07:30:00+05:30",
       "rooms": [
         {
-          "type": "Double room (quick exit to NH 44)",
+          "type": "Double room (free cancellation + free parking)",
           "guests": 2,
           "travelerIds": [
             "aanya",
@@ -238,29 +125,29 @@
           ]
         }
       ],
-      "payment": "Est. ₹1,367–₹2,427/night incl. tax (budget winners)",
-      "cancellation": "Book free cancellation with gated car parking",
-      "notes": "Stay along Singanallur / Ram Nagar / Race Course / Avinashi Rd for easy Adiyogi return and clean Day 5 NH 44 morning exit (skip Podanur).",
+      "payment": "Target ₹1,367–₹1,680/night incl. tax (NO NYE surcharge!)",
+      "cancellation": "Pick free cancellation ≤ Dec 29",
+      "notes": "Skip Hotel KK The Nest Saibaba Colony (new listing, no phone, 11 PM check-in cutoff, 7 brand-new reviews). Book one of the two verified Ram Nagar picks below — faster NH 44 morning exit on Dec 31!",
       "options": [
         {
-          "name": "Crystal Lake Suites, Coimbatore",
-          "tier": "#1 Overall · 4.7★ (3,227 rev)",
-          "priceRange": "₹2,124 Agoda · ₹2,427 Goibibo (incl. Free BF!)",
-          "note": "Singanallur (NH 44 Avinashi Rd corridor) · Free BF buffet, parking, Wi-Fi, AC, elevator · Free cancel ≤ Dec 26 on Goibibo · 090476 06068.",
-          "lat": 11.005,
-          "lng": 77.024,
+          "name": "Hotel The Fortune (Ram Nagar)",
+          "tier": "#1 Value + Free BF · 4.1★",
+          "priceRange": "₹1,611 Cleartrip (Free cancel ≤ Dec 29)",
+          "note": "1,286 reviews · Free BF buffet listed (verify on checkout) · Phone 090424 99997 (confirm parking & late check-in post-Adiyogi).",
+          "lat": 11.013,
+          "lng": 76.961,
           "links": [
             {
               "label": "Official Site",
-              "url": "https://www.crystallakestay.com/"
+              "url": "http://www.hotelthefortune.com/"
             }
           ]
         },
         {
-          "name": "SRI KAMADHENU RESIDENCY",
-          "tier": "#1 Cheapest · 4.5★ (1,446 rev)",
-          "priceRange": "₹1,367 Agoda · ₹1,675 Cleartrip · ₹1,680 Official",
-          "note": "Ram Nagar (3 km Gandhipuram / Race Course) · Free parking, Wi-Fi, AC, 24h desk · Free cancel ≤ Dec 28 (Cleartrip/Official) · 074186 70088.",
+          "name": "SRI KAMADHENU RESIDENCY (Ram Nagar)",
+          "tier": "#1 Rating + Lowest · 4.5★",
+          "priceRange": "₹1,367 Agoda · ₹1,524 Cleartrip · ₹1,680 Official",
+          "note": "1,449 reviews · Free self parking, Wi-Fi, AC, 24-hr desk · Free cancel ≤ Dec 29 on Official/Cleartrip · Phone 074186 70088.",
           "lat": 11.012,
           "lng": 76.96,
           "links": [
@@ -271,30 +158,16 @@
           ]
         },
         {
-          "name": "Corner Stay Serviced Apt (Race Course)",
-          "tier": "Great Location · 8.2/10",
-          "priceRange": "₹2,361 total on Booking.com (incl. tax)",
-          "note": "Race Course (Location 9.2) · Free parking · Free cancel ≤ Dec 26 · Pay nothing till Dec 24.",
-          "lat": 11.0012,
-          "lng": 76.978,
+          "name": "Crystal Lake Suites (Singanallur)",
+          "tier": "Upgrade · 4.7★ (3,224 rev)",
+          "priceRange": "₹2,389 Agoda · ₹2,429 Goibibo (incl. Free BF)",
+          "note": "Closest to Avinashi Rd / NH 44 (~12 mins) · Free BF buffet + free parking · Phone 090476 06068.",
+          "lat": 11.005,
+          "lng": 77.024,
           "links": [
             {
-              "label": "Booking.com",
-              "url": "https://www.booking.com/hotel/in/corner-stay-serviced-apartment-racecourse.html?checkin=2026-12-29&checkout=2026-12-30&group_adults=2&no_rooms=1&group_children=0"
-            }
-          ]
-        },
-        {
-          "name": "Fairfield by Marriott Coimbatore",
-          "tier": "Chain Upgrade (Free Cancel)",
-          "priceRange": "₹7,109 + 5% GST ≈ ₹7,464 (Member w/ BF)",
-          "note": "Direct Marriott Member Rate stays under ₹7,500 GST jump (saves ~₹1,857 vs Booking.com) · Free cancel ≤ Dec 27 · Free parking.",
-          "lat": 11.0275,
-          "lng": 77.0372,
-          "links": [
-            {
-              "label": "Official Marriott",
-              "url": "https://www.marriott.com/en-us/hotels/cjbfi-fairfield-coimbatore/overview/"
+              "label": "Official Site",
+              "url": "https://www.crystallakestay.com/"
             }
           ]
         }
@@ -305,54 +178,54 @@
   "transfers": [
     {
       "id": "vt-d1",
-      "when": "2026-12-26T05:00:00+05:30",
+      "when": "2026-12-27T05:00:00+05:30",
       "label": "BLR → Valparai",
       "route": "Bellandur → Hosur → Salem → Coimbatore bypass → Pollachi → Aliyar → Valparai",
       "vehicle": "Self-drive car (~460 km · 8.5–9 hrs incl. stops)",
-      "notes": "Top up full fuel tank in Pollachi. Single-use plastic bottles checked at Aliyar Checkpost.",
-      "status": "placeholder"
+      "notes": "Top up full fuel tank in Pollachi. Single-use plastic bottles checked at Aliyar Checkpost (TN e-Pass valid 27–29 Dec).",
+      "status": "confirmed"
     },
     {
       "id": "vt-d2",
-      "when": "2026-12-27T08:00:00+05:30",
+      "when": "2026-12-28T08:00:00+05:30",
       "label": "Valparai loops",
       "route": "Nallamudi → Balaji Temple → Chinna Kallar → Nirar Dam → Puthuthottam",
       "vehicle": "Self-drive car (~85–90 km local scenic loops)",
       "notes": "Refuel to a FULL tank in Valparai by 5:30 PM — zero petrol stations for the next 65+ km to Athirappilly.",
-      "status": "placeholder"
+      "status": "confirmed"
     },
     {
       "id": "vt-d3",
-      "when": "2026-12-28T07:30:00+05:30",
+      "when": "2026-12-29T07:30:00+05:30",
       "label": "Valparai → Athirappilly",
-      "route": "Upper Sholayar → Malakkappara → SH-21 Core Forest → Vazhachal → Athirappilly",
-      "vehicle": "Self-drive car (~95 km · ~4 hrs with stops)",
+      "route": "Upper Sholayar → Malakkappara → SH-21 Core Forest → Vazhachal → Emerald Royal",
+      "vehicle": "Self-drive car (~110 km · ~4.5 hrs with stops)",
       "notes": "Forest checkpost open 06:00–16:30 (last entry). Timed transit slip: clear SH-21 within 2–2.5 hrs at ~30 km/h, no stopping/picnicking in elephant corridors.",
       "status": "verify"
     },
     {
       "id": "vt-d4",
-      "when": "2026-12-29T10:30:00+05:30",
-      "label": "Athirappilly → Coimbatore",
+      "when": "2026-12-30T10:30:00+05:30",
+      "label": "Ezhattumugham → Coimbatore",
       "route": "Thumboormuzhi → Vadakkencherry → Kollengode → Pollachi → Coimbatore (+ Adiyogi ~30 km W)",
       "vehicle": "Self-drive car (~165 km · ~3.5–4 hrs)",
-      "notes": "Alt Day 4: skip Adiyogi & drive to Parambikulam (last bus 2:00 PM) or Topslip safari (before 3:30 PM), stay Night 4 in Pollachi.",
-      "status": "placeholder"
+      "notes": "Stay Night 4 in Ram Nagar / Singanallur for an easy Dec 31 morning NH 44 exit.",
+      "status": "verify"
     },
     {
       "id": "vt-d5",
-      "when": "2026-12-30T07:30:00+05:30",
+      "when": "2026-12-31T07:30:00+05:30",
       "label": "Coimbatore → BLR",
       "route": "Coimbatore → Avinashi → Salem → Krishnagiri → Hosur → Bellandur",
       "vehicle": "Self-drive car (~365 km · ~6–6.5 hrs)",
-      "notes": "Zero Dec 31 NYE rush; home comfortably in daylight by ~3:30 PM.",
-      "status": "placeholder"
+      "notes": "Home comfortably by ~3:30 PM on Dec 31 — zero NYE night gala surcharge!",
+      "status": "confirmed"
     }
   ],
   "days": [
     {
       "index": 1,
-      "date": "2026-12-26",
+      "date": "2026-12-27",
       "title": "Highway Cruise, Aliyar Dam & 40 Hairpins",
       "subtitle": "Bellandur → Pollachi → Aliyar → Valparai (~460 km · 8.5–9 hrs)",
       "weather": "14°–27°C · Crisp 5 AM start · cool Valparai evening",
@@ -407,8 +280,8 @@
       "stops": [
         {
           "id": "vp-d1-0",
-          "start": "2026-12-26T05:00:00+05:30",
-          "end": "2026-12-26T07:30:00+05:30",
+          "start": "2026-12-27T05:00:00+05:30",
+          "end": "2026-12-27T07:30:00+05:30",
           "title": "Depart Bellandur (NH 44 South)",
           "category": "transit",
           "lat": 12.9261,
@@ -418,8 +291,8 @@
         },
         {
           "id": "vp-d1-1",
-          "start": "2026-12-26T07:30:00+05:30",
-          "end": "2026-12-26T08:15:00+05:30",
+          "start": "2026-12-27T07:30:00+05:30",
+          "end": "2026-12-27T08:15:00+05:30",
           "title": "South Indian Breakfast on NH 44",
           "category": "food",
           "notes": "Murugan Idli Shop or A2B near Krishnagiri / Dharmapuri.",
@@ -427,8 +300,8 @@
         },
         {
           "id": "vp-d1-2",
-          "start": "2026-12-26T12:00:00+05:30",
-          "end": "2026-12-26T12:45:00+05:30",
+          "start": "2026-12-27T12:00:00+05:30",
+          "end": "2026-12-27T12:45:00+05:30",
           "title": "Pollachi: Full Fuel Tank & Lunch",
           "category": "food",
           "lat": 10.659,
@@ -438,13 +311,13 @@
         },
         {
           "id": "vp-d1-3",
-          "start": "2026-12-26T13:15:00+05:30",
-          "end": "2026-12-26T14:00:00+05:30",
+          "start": "2026-12-27T13:15:00+05:30",
+          "end": "2026-12-27T14:00:00+05:30",
           "title": "Aliyar Dam, Park & Forest Checkpost",
           "category": "sight",
           "lat": 10.4739,
           "lng": 76.9728,
-          "notes": "Foothills dam stop, then cross Aliyar Forest Checkpost. Keep free TN e-Pass QR (epass.tnega.org) ready — guards inspect for single-use plastic bottles.",
+          "notes": "Foothills dam stop, then cross Aliyar Forest Checkpost. Keep confirmed TN e-Pass QR (valid 27–29 Dec 2026, saved in Vault) ready — guards inspect for single-use plastic bottles.",
           "tips": [
             {
               "kind": "insider",
@@ -455,8 +328,8 @@
         },
         {
           "id": "vp-d1-4",
-          "start": "2026-12-26T14:15:00+05:30",
-          "end": "2026-12-26T14:45:00+05:30",
+          "start": "2026-12-27T14:15:00+05:30",
+          "end": "2026-12-27T14:45:00+05:30",
           "title": "Monkey Falls (Lower Hairpins)",
           "category": "sight",
           "lat": 10.4595,
@@ -472,8 +345,8 @@
         },
         {
           "id": "vp-d1-5",
-          "start": "2026-12-26T14:55:00+05:30",
-          "end": "2026-12-26T16:15:00+05:30",
+          "start": "2026-12-27T14:55:00+05:30",
+          "end": "2026-12-27T16:15:00+05:30",
           "title": "Loam’s View Point (9th Hairpin) & Hornbill Stretch",
           "category": "sight",
           "lat": 10.4545,
@@ -489,8 +362,8 @@
         },
         {
           "id": "vp-d1-6",
-          "start": "2026-12-26T17:15:00+05:30",
-          "end": "2026-12-26T18:15:00+05:30",
+          "start": "2026-12-27T17:15:00+05:30",
+          "end": "2026-12-27T18:15:00+05:30",
           "title": "Koozhangal River (Golden Hour)",
           "category": "sight",
           "lat": 10.3167,
@@ -501,7 +374,7 @@
     },
     {
       "index": 2,
-      "date": "2026-12-27",
+      "date": "2026-12-28",
       "title": "Full Valparai Sightseeing Blitz",
       "subtitle": "South + East tea-estate & rainforest loops (~85–90 km)",
       "weather": "14°–27°C · Misty morning · possible light showers",
@@ -550,8 +423,8 @@
       "stops": [
         {
           "id": "vp-d2-0",
-          "start": "2026-12-27T07:30:00+05:30",
-          "end": "2026-12-27T08:10:00+05:30",
+          "start": "2026-12-28T07:30:00+05:30",
+          "end": "2026-12-28T08:10:00+05:30",
           "title": "Breakfast — Stay or Sri New Annapoorna Veg",
           "category": "food",
           "lat": 10.3269,
@@ -561,8 +434,8 @@
         },
         {
           "id": "vp-d2-1",
-          "start": "2026-12-27T08:30:00+05:30",
-          "end": "2026-12-27T10:15:00+05:30",
+          "start": "2026-12-28T08:30:00+05:30",
+          "end": "2026-12-28T10:15:00+05:30",
           "title": "Nallamudi Poonjolai Viewpoint",
           "category": "sight",
           "lat": 10.253,
@@ -578,8 +451,8 @@
         },
         {
           "id": "vp-d2-2",
-          "start": "2026-12-27T10:45:00+05:30",
-          "end": "2026-12-27T12:00:00+05:30",
+          "start": "2026-12-28T10:45:00+05:30",
+          "end": "2026-12-28T12:00:00+05:30",
           "title": "Balaji Temple & Karamalai Church",
           "category": "sight",
           "lat": 10.3339,
@@ -595,8 +468,8 @@
         },
         {
           "id": "vp-d2-3",
-          "start": "2026-12-27T12:15:00+05:30",
-          "end": "2026-12-27T13:30:00+05:30",
+          "start": "2026-12-28T12:15:00+05:30",
+          "end": "2026-12-28T13:30:00+05:30",
           "title": "Vellamalai Tunnel & Chinna Kallar Falls",
           "category": "sight",
           "lat": 10.3031,
@@ -606,8 +479,8 @@
         },
         {
           "id": "vp-d2-4",
-          "start": "2026-12-27T13:45:00+05:30",
-          "end": "2026-12-27T14:45:00+05:30",
+          "start": "2026-12-28T13:45:00+05:30",
+          "end": "2026-12-28T14:45:00+05:30",
           "title": "Vegetarian Lunch in Valparai Town",
           "category": "food",
           "lat": 10.3269,
@@ -616,8 +489,8 @@
         },
         {
           "id": "vp-d2-5",
-          "start": "2026-12-27T15:15:00+05:30",
-          "end": "2026-12-27T17:00:00+05:30",
+          "start": "2026-12-28T15:15:00+05:30",
+          "end": "2026-12-28T17:00:00+05:30",
           "title": "Nirar Dam & Puthuthottam / Varattuparai Wildlife Strip",
           "category": "activity",
           "lat": 10.267,
@@ -632,8 +505,8 @@
         },
         {
           "id": "vp-d2-6",
-          "start": "2026-12-27T17:30:00+05:30",
-          "end": "2026-12-27T18:00:00+05:30",
+          "start": "2026-12-28T17:30:00+05:30",
+          "end": "2026-12-28T18:00:00+05:30",
           "title": "Estate Tea Shopping & FULL FUEL Refill",
           "category": "shopping",
           "lat": 10.3269,
@@ -644,7 +517,7 @@
     },
     {
       "index": 3,
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "title": "Sholayar Dam, SH-21 Rainforest & Athirappilly",
       "subtitle": "TN → Kerala core forest drive (~95 km · ~4 hrs with stops)",
       "weather": "20°–30°C · Misty Sholayar · dry warm falls",
@@ -693,8 +566,8 @@
       "stops": [
         {
           "id": "vp-d3-0",
-          "start": "2026-12-28T08:15:00+05:30",
-          "end": "2026-12-28T09:00:00+05:30",
+          "start": "2026-12-29T08:15:00+05:30",
+          "end": "2026-12-29T09:00:00+05:30",
           "title": "Upper Sholayar Dam",
           "category": "sight",
           "lat": 10.2958,
@@ -704,8 +577,8 @@
         },
         {
           "id": "vp-d3-1",
-          "start": "2026-12-28T09:30:00+05:30",
-          "end": "2026-12-28T12:00:00+05:30",
+          "start": "2026-12-29T09:30:00+05:30",
+          "end": "2026-12-29T12:00:00+05:30",
           "title": "Malakkappara → Vazhachal SH-21 Core Forest Drive",
           "category": "activity",
           "lat": 10.3014,
@@ -720,8 +593,8 @@
         },
         {
           "id": "vp-d3-2",
-          "start": "2026-12-28T12:00:00+05:30",
-          "end": "2026-12-28T12:45:00+05:30",
+          "start": "2026-12-29T12:00:00+05:30",
+          "end": "2026-12-29T12:45:00+05:30",
           "title": "Vazhachal & Charpa Falls",
           "category": "sight",
           "lat": 10.3045,
@@ -731,9 +604,9 @@
         },
         {
           "id": "vp-d3-3",
-          "start": "2026-12-28T13:00:00+05:30",
-          "end": "2026-12-28T14:30:00+05:30",
-          "title": "Check-in & Lunch at Athirappilly Resort",
+          "start": "2026-12-29T13:00:00+05:30",
+          "end": "2026-12-29T14:30:00+05:30",
+          "title": "Check-in & Lunch — Emerald Royal Residency",
           "category": "food",
           "lat": 10.2847,
           "lng": 76.5686,
@@ -741,8 +614,8 @@
         },
         {
           "id": "vp-d3-4",
-          "start": "2026-12-28T15:00:00+05:30",
-          "end": "2026-12-28T17:15:00+05:30",
+          "start": "2026-12-29T15:00:00+05:30",
+          "end": "2026-12-29T17:15:00+05:30",
           "title": "Athirappilly Waterfalls (Upper + Base Trail)",
           "category": "sight",
           "lat": 10.2847,
@@ -759,7 +632,7 @@
     },
     {
       "index": 4,
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "title": "Hanging Bridge, Kollengode & Adiyogi Light Show",
       "subtitle": "Athirappilly → Kollengode → Coimbatore (~165 km · 3.5–4 hrs)",
       "weather": "18°–29°C · Warm foothills · breezy evening",
@@ -808,8 +681,8 @@
       "stops": [
         {
           "id": "vp-d4-0",
-          "start": "2026-12-29T09:00:00+05:30",
-          "end": "2026-12-29T10:30:00+05:30",
+          "start": "2026-12-30T09:00:00+05:30",
+          "end": "2026-12-30T10:30:00+05:30",
           "title": "Thumboormuzhi Dam, Butterfly Garden & Ezhattumugham",
           "category": "sight",
           "lat": 10.3072,
@@ -819,8 +692,8 @@
         },
         {
           "id": "vp-d4-1",
-          "start": "2026-12-29T10:30:00+05:30",
-          "end": "2026-12-29T13:30:00+05:30",
+          "start": "2026-12-30T10:30:00+05:30",
+          "end": "2026-12-30T13:30:00+05:30",
           "title": "Kollengode Palm & Paddy Countryside Drive",
           "category": "transit",
           "lat": 10.6139,
@@ -829,8 +702,8 @@
         },
         {
           "id": "vp-d4-2",
-          "start": "2026-12-29T13:30:00+05:30",
-          "end": "2026-12-29T14:30:00+05:30",
+          "start": "2026-12-30T13:30:00+05:30",
+          "end": "2026-12-30T14:30:00+05:30",
           "title": "South Indian Lunch — Annapoorna Gowrishankar",
           "category": "food",
           "lat": 11.008,
@@ -839,8 +712,8 @@
         },
         {
           "id": "vp-d4-3",
-          "start": "2026-12-29T14:30:00+05:30",
-          "end": "2026-12-29T16:00:00+05:30",
+          "start": "2026-12-30T14:30:00+05:30",
+          "end": "2026-12-30T16:00:00+05:30",
           "title": "Hotel Rest & Freshen Up",
           "category": "stay",
           "lat": 11.0012,
@@ -849,8 +722,8 @@
         },
         {
           "id": "vp-d4-4",
-          "start": "2026-12-29T16:30:00+05:30",
-          "end": "2026-12-29T20:30:00+05:30",
+          "start": "2026-12-30T16:30:00+05:30",
+          "end": "2026-12-30T20:30:00+05:30",
           "title": "Isha Yoga Center & Adiyogi 3D Light Show",
           "category": "activity",
           "lat": 10.9786,
@@ -861,7 +734,7 @@
     },
     {
       "index": 5,
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "title": "Smooth Highway Cruise Home",
       "subtitle": "Coimbatore → Salem → Bellandur (~365 km · 6–6.5 hrs)",
       "weather": "16°–28°C · Clear dry highway cruise",
@@ -880,13 +753,13 @@
       },
       "highlights": [
         "Home in daylight by ~3:30 PM — zero NYE rush",
-        "Dec 31 & Jan 1 completely free to unwind"
+        "Home on Dec 31 afternoon — zero NYE gala surcharge, Jan 1 free"
       ],
       "stops": [
         {
           "id": "vp-d5-0",
-          "start": "2026-12-30T07:30:00+05:30",
-          "end": "2026-12-30T08:00:00+05:30",
+          "start": "2026-12-31T07:30:00+05:30",
+          "end": "2026-12-31T08:00:00+05:30",
           "title": "Breakfast in Coimbatore & Hit NH 44",
           "category": "food",
           "lat": 11.0012,
@@ -896,13 +769,13 @@
         },
         {
           "id": "vp-d5-1",
-          "start": "2026-12-30T14:30:00+05:30",
-          "end": "2026-12-30T15:30:00+05:30",
+          "start": "2026-12-31T14:30:00+05:30",
+          "end": "2026-12-31T15:30:00+05:30",
           "title": "Arrive Home — Bellandur, Bengaluru",
           "category": "transit",
           "lat": 12.9261,
           "lng": 77.6758,
-          "notes": "Comfortably home in daylight with Dec 31 + Jan 1 free."
+          "notes": "Comfortably home in daylight with New Year’s Eve at home & Jan 1 free."
         }
       ]
     }
@@ -993,27 +866,32 @@
   "checklist": [
     {
       "id": "sec-bookings",
-      "title": "Book Today (Free Cancellation + Gated Parking)",
+      "title": "Bookings & e-Pass Status",
       "items": [
         {
           "id": "vp-book-valparai",
-          "text": "Valparai (Nights 1 & 2, Dec 26–28)",
-          "detail": "Harris Holiday Inn (~₹4.2–5.4k), Wintel Wild, Bel Visto, Sirukundra Bungalow (~₹6.2–8k), or Vasu Inn (~₹1.8–2.5k)."
+          "text": "Valparai confirmed — Hills View Stay (Dec 27–29)",
+          "detail": "Opp. CSI Church, 9/85 Main Rd · ₹2,400 pay at stay (no advance)."
         },
         {
           "id": "vp-book-athirappilly",
-          "text": "Athirappilly (Night 3, Dec 28–29)",
-          "detail": "Seeheim Resorts (~₹4.7–5.5k), Casa Rio (~₹6.3–9.5k), or Hydel Palace / Silver Storm (~₹2.5–4.1k)."
+          "text": "Ezhattumugham confirmed — Emerald Royal Residency (Dec 29–30)",
+          "detail": "Deluxe Suite, Paid ₹2,145.68 on Agoda · Free cancel before Dec 28."
+        },
+        {
+          "id": "vp-cancel-old",
+          "text": "Cancel old Emerald Royal Dec 28–29 Agoda booking (if still open)",
+          "detail": "Full ₹0 refund before Dec 27!"
         },
         {
           "id": "vp-book-cbe",
-          "text": "Coimbatore (Night 4, Dec 29–30)",
-          "detail": "RS Puram / Race Course / Avinashi Rd for easy NH 44 exit. (Or Pollachi if doing wildlife track.)"
+          "text": "Book Coimbatore (Night 4, Dec 30–31)",
+          "detail": "Hotel The Fortune (₹1,611 Cleartrip) or SRI KAMADHENU (₹1,367 Agoda / ₹1,680 Official). Skip Hotel KK The Nest."
         },
         {
           "id": "vp-epass",
-          "text": "Generate free TN Valparai e-Pass",
-          "detail": "Apply at epass.tnega.org right after booking — needs Valparai hotel name/address & car number."
+          "text": "TN Valparai e-Pass CONFIRMED (27–29 Dec 2026)",
+          "detail": "Attach the e-Pass QR image into the Vault for offline checkpost display!"
         }
       ]
     },
@@ -1096,19 +974,19 @@
     {
       "id": "vp-doc-epass",
       "kind": "other",
-      "title": "TN Valparai e-Pass QR",
+      "title": "TN Valparai e-Pass QR (27–29 Dec)",
       "travelerIds": [
         "aanya",
         "abhav"
       ],
-      "ref": "epass.tnega.org (free)",
+      "ref": "Confirmed · attach PDF/QR in Vault",
       "required": true,
-      "note": "Generate after booking Valparai stay. Show at Aliyar Forest Checkpost."
+      "note": "Valid 27–29 Dec 2026 · Petrol Car (2026) · Stay: Hills View Stay. Keep raw pass # in Vault only (not git)."
     },
     {
       "id": "vp-doc-valparai",
       "kind": "hotel",
-      "title": "Valparai hotel confirmation (Dec 26–28)",
+      "title": "Hills View Stay bill/confirmation (Dec 27–29)",
       "travelerIds": [
         "aanya",
         "abhav"
@@ -1119,18 +997,19 @@
     {
       "id": "vp-doc-athirappilly",
       "kind": "hotel",
-      "title": "Athirappilly resort confirmation (Dec 28–29)",
+      "title": "Emerald Royal Residency voucher (Dec 29–30)",
       "travelerIds": [
         "aanya",
         "abhav"
       ],
       "required": true,
-      "linkedId": "athirappilly-stay"
+      "linkedId": "athirappilly-stay",
+      "note": "Agoda Deluxe Suite · Paid ₹2,145.68 · attach emailed voucher PDF in Vault."
     },
     {
       "id": "vp-doc-coimbatore",
       "kind": "hotel",
-      "title": "Coimbatore hotel confirmation (Dec 29–30)",
+      "title": "Coimbatore hotel confirmation (Dec 30–31)",
       "travelerIds": [
         "aanya",
         "abhav"
@@ -1182,34 +1061,34 @@
     {
       "id": "vp-b-valparai",
       "category": "stays",
-      "label": "Valparai stay (2 nights, town budget target)",
-      "amountInr": 4000,
-      "status": "placeholder",
-      "note": "Call JBR Lodge/Vasu Inn/Saravana (₹1.5k–₹2.3k/n) · Online Sun home stay is ₹11,500 base (2N)"
+      "label": "Hills View Stay, Valparai (2N, Dec 27–29)",
+      "amountInr": 2400,
+      "status": "due",
+      "note": "₹1,200/night × 2 nights · Pay at property (no advance)"
     },
     {
       "id": "vp-b-athirappilly",
       "category": "stays",
-      "label": "Athirappilly stay (1 night, Emerald Royal est.)",
-      "amountInr": 2144,
-      "status": "placeholder",
-      "note": "Agoda ₹2,144 (free BF & parking) · White Palace ₹1,575 · Randukai ₹2,625 · Dragster ₹749–₹880"
+      "label": "Emerald Royal Residency (1N, Dec 29–30)",
+      "amountInr": 2146,
+      "status": "paid",
+      "note": "Agoda Deluxe Suite · Paid ₹2,145.68 (₹1,978.18 + ₹167.50 tax)"
     },
     {
       "id": "vp-b-cbe",
       "category": "stays",
-      "label": "Coimbatore hotel (1 night, Crystal Lake est.)",
-      "amountInr": 2124,
+      "label": "Coimbatore hotel (1N, Dec 30–31, est.)",
+      "amountInr": 1611,
       "status": "placeholder",
-      "note": "Crystal Lake ₹2,124 (free BF) · Sri Kamadhenu ₹1,367–₹1,680 · Corner Stay ₹2,361 · Fairfield ₹7,464"
+      "note": "Hotel The Fortune ₹1,611 Cleartrip · SRI KAMADHENU ₹1,367 Agoda / ₹1,680 Official"
     },
     {
       "id": "vp-b-fuel",
       "category": "transport",
-      "label": "Fuel & FASTag tolls (~1,170 km loop)",
+      "label": "Fuel & FASTag tolls (~1,185 km loop)",
       "amountInr": 10500,
       "status": "estimate",
-      "note": "BLR→Valparai (460) + local (90) + Athirappilly (95) + CBE (165) + BLR (365)"
+      "note": "BLR→Valparai (460) + local (90) + Emerald Royal (110) + CBE (165) + BLR (365)"
     },
     {
       "id": "vp-b-food",
@@ -1235,10 +1114,10 @@
       "place": "Aliyar Forest Checkpost",
       "pricePerPerson": 0,
       "buy": "online",
-      "bookAhead": true,
+      "bookAhead": false,
       "bookUrl": "https://www.tnepass.tn.gov.in/",
-      "note": "Free & mandatory for private cars registered outside Valparai (also epass.tnega.org). Strict daily vehicle limit & plastic-free check at Aliyar.",
-      "status": "verify"
+      "note": "CONFIRMED for 27–29 Dec 2026 (2 travelers, Petrol Car 2026, Stay: Hills View Stay). Save QR screenshot in Vault! Strict plastic-free check at Aliyar.",
+      "status": "confirmed"
     },
     {
       "id": "nallamudi",
@@ -1335,10 +1214,11 @@
     }
   ],
   "openQuestions": [
-    "Decision: Keep 5D/4N (Dec 26–30, home Wed afternoon) OR extend to 6D/5N (Dec 26–31 afternoon: add Parambikulam/Topslip Day 4 + Pollachi stay, then Coimbatore/Adiyogi Day 5, drive home Dec 31 morning — still zero Dec 31 NYE gala surcharge).",
-    "Book all 4 nights with free cancellation + gated parking: Valparai (2N), Athirappilly (1N), Coimbatore or Pollachi (1N).",
-    "Generate free TN Valparai e-Pass at epass.tnega.org once Valparai hotel is confirmed.",
-    "Confirm exact gate timings & entry fees for Chinna Kallar, Vazhachal/Athirappilly, and SH-21 Malakkappara checkpost (last entry 4:30 PM).",
-    "Future trip note (Jan 2027 Rameswaram): Sat Jan 23 – Tue Jan 26 (1 leave day Mon Jan 25 + Republic Day). Thaipusam is Fri Jan 22, 2027 — expect 5-day TN festive crowds; book hotel in 1st week of Jan and consider leaving Fri evening to Salem/Trichy."
+    "Book Night 4 (Dec 30–31, Coimbatore): Hotel The Fortune (₹1,611 Cleartrip, free cancel ≤ Dec 29) OR SRI KAMADHENU RESIDENCY (₹1,367 Agoda / ₹1,680 Official). Skip Hotel KK The Nest Saibaba Colony.",
+    "Confirm you canceled the earlier Dec 28–29 Emerald Royal Agoda booking (if still active) before the Dec 27 free-cancellation cutoff.",
+    "Upload the TN Valparai e-Pass QR image & Emerald Royal Agoda PDF voucher into the encrypted Vault for offline checkpost access.",
+    "Confirm Hills View Stay room/bathroom/parking on arrival (₹2,400 pay at property, no advance).",
+    "Verify exact gate fees for Chinna Kallar, Vazhachal/Athirappilly & SH-21 Malakkappara checkpost (last entry 4:30 PM).",
+    "Future trip note (Jan 2027 Rameswaram): Sat Jan 23 – Tue Jan 26 (1 leave day Mon Jan 25 + Republic Day). Thaipusam is Fri Jan 22, 2027 — book hotel in 1st week of Jan."
   ]
 }

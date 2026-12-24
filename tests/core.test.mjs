@@ -408,19 +408,25 @@ test('photo poses merge curated spots, custom uploads and shot status', () => {
   assert.ok(list.find((p) => p.id === 'ps-custom1')?.custom);
 });
 
-test('valparai-2026 trip follows schema, IST offsets, and placeholder/verify status rules', () => {
+test('valparai-2026 trip follows schema, IST offsets, confirmed stays & privacy rules', () => {
   assert.equal(valparai.id, 'valparai-2026');
-  assert.equal(valparai.startDate, '2026-12-26');
-  assert.equal(valparai.endDate, '2026-12-30');
+  assert.equal(valparai.startDate, '2026-12-27');
+  assert.equal(valparai.endDate, '2026-12-31');
   assert.equal(valparai.days.length, 5);
   assert.equal(valparai.travelers.length, 2);
-  assert.ok(valparai.stays.every((s) => s.status === 'placeholder'), 'unbooked stays must be placeholder');
-  assert.ok(valparai.passes.every((p) => p.status === 'verify'), 'unverified fees/windows must be verify');
+  assert.equal(valparai.stays.find((s) => s.id === 'valparai-stay')?.status, 'confirmed');
+  assert.equal(valparai.stays.find((s) => s.id === 'athirappilly-stay')?.status, 'confirmed');
+  assert.equal(valparai.stays.find((s) => s.id === 'coimbatore-stay')?.status, 'placeholder');
+  assert.equal(valparai.passes.find((p) => p.id === 'tn-epass')?.status, 'confirmed');
   assert.ok(valparai.docSlots.some((d) => d.id === 'vp-doc-epass'));
   assert.ok(valparai.openQuestions.length >= 4);
   assert.ok(valparai.days.every((d) => d.weatherInfo && d.weatherInfo.packTip.length > 0), 'every day needs weatherInfo + packTip');
   const videoCount = valparai.days.reduce((n, d) => n + (d.videos?.length ?? 0), 0);
   assert.equal(videoCount, 13, 'expected all 13 curated route videos');
+  const raw = JSON.stringify(valparai);
+  for (const secret of ['8544728668', 'HP67TC', '4851825', '2079762610', 'Brindavan Enclave']) {
+    assert.ok(!raw.includes(secret), `private detail leaked into valparai-2026.json: ${secret}`);
+  }
   for (const d of valparai.days) {
     const stops = stopsForDay(valparai, d);
     const times = stops.filter((s) => s.start).map((s) => {

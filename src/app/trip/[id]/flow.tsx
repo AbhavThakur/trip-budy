@@ -258,7 +258,7 @@ const ValparaiBackdrop = memo(function ValparaiBackdrop() {
         VALPARAI – ATHIRAPPILLY LOOP
       </SvgText>
       <SvgText x={190} y={30} fontSize={6.8} fontWeight="700" fill="#475569" textAnchor="middle" letterSpacing={0.9}>
-        DEC 26–30 · 5 DAYS · EX-BENGALURU
+        DEC 27–31 · 5 DAYS · EX-BENGALURU
       </SvgText>
 
       {/* Day 1 left mountain ridges */}
