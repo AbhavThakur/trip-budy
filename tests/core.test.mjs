@@ -4,6 +4,7 @@ import { test } from 'node:test';
 
 import { balances, formatMoney, settleUp, toMinor } from '../src/lib/money.ts';
 import { formatDriverDayShare, localTime, nowAndNext, stopsForDay, tripPhase } from '../src/lib/time.ts';
+import { defaultRoadDistanceKm, estimateRoadTripCost } from '../src/lib/trip-calc.ts';
 
 const vietnam = JSON.parse(readFileSync(new URL('../src/data/trips/vietnam-2026.json', import.meta.url), 'utf8'));
 const valparai = JSON.parse(readFileSync(new URL('../src/data/trips/valparai-2026.json', import.meta.url), 'utf8'));
@@ -416,7 +417,8 @@ test('valparai-2026 trip follows schema, IST offsets, confirmed stays & privacy 
   assert.equal(valparai.travelers.length, 2);
   assert.equal(valparai.stays.find((s) => s.id === 'valparai-stay')?.status, 'confirmed');
   assert.equal(valparai.stays.find((s) => s.id === 'athirappilly-stay')?.status, 'confirmed');
-  assert.equal(valparai.stays.find((s) => s.id === 'coimbatore-stay')?.status, 'placeholder');
+  assert.equal(valparai.stays.find((s) => s.id === 'coimbatore-stay')?.status, 'confirmed');
+  assert.equal(valparai.roadDistanceKm, 1190);
   assert.equal(valparai.passes.find((p) => p.id === 'tn-epass')?.status, 'confirmed');
   assert.ok(valparai.docSlots.some((d) => d.id === 'vp-doc-epass'));
   assert.ok(valparai.openQuestions.length >= 4);
@@ -424,7 +426,7 @@ test('valparai-2026 trip follows schema, IST offsets, confirmed stays & privacy 
   const videoCount = valparai.days.reduce((n, d) => n + (d.videos?.length ?? 0), 0);
   assert.equal(videoCount, 13, 'expected all 13 curated route videos');
   const raw = JSON.stringify(valparai);
-  for (const secret of ['8544728668', 'HP67TC', '4851825', '2079762610', 'Brindavan Enclave']) {
+  for (const secret of ['8544728668', 'HP67TC', '4851825', '2079762610', 'Brindavan Enclave', 'abhav.thakur25']) {
     assert.ok(!raw.includes(secret), `private detail leaked into valparai-2026.json: ${secret}`);
   }
   for (const d of valparai.days) {
@@ -435,4 +437,23 @@ test('valparai-2026 trip follows schema, IST offsets, confirmed stays & privacy 
     });
     assert.deepEqual(times, [...times].sort((a, b) => a - b), `day ${d.index} stops must be sorted`);
   }
+});
+
+test('road trip fuel and cost estimator computes petrol, tolls, and food cleanly', () => {
+  assert.equal(defaultRoadDistanceKm(valparai), 1190);
+  const est = estimateRoadTripCost({
+    distanceKm: 1190,
+    bufferPct: 10,
+    mileageKmPerL: 15,
+    fuelPriceInr: 102,
+    tollsInr: 1400,
+    foodPerPersonDayInr: 600,
+    travelers: 2,
+    days: 5,
+  });
+  assert.equal(est.effectiveKm, 1309);
+  assert.equal(est.litres, 87.3);
+  assert.equal(est.fuelCostInr, 8901);
+  assert.equal(est.transportTotalInr, 10301);
+  assert.equal(est.foodTotalInr, 6000);
 });

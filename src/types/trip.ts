@@ -356,6 +356,8 @@ export interface Trip {
   homeTimezone: string;
   speechLocale: string;
   currency: Currency;
+  /** Optional round-trip road distance in km used by the Wallet fuel estimator. */
+  roadDistanceKm?: number;
   cover: { from: string; to: string; accent: string; emblem: string };
   travelers: Traveler[];
   flights: Flight[];

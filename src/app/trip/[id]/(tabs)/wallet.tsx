@@ -4,8 +4,9 @@ import { Alert, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { CurrencyConverter } from '@/components/converter';
+import { RoadTripCalculator } from '@/components/trip-calculator';
 import { Avatar, Button, Card, Empty, Icon, Pill, Row, SectionTitle, Sheet, Txt } from '@/components/ui';
-import { budgetMarkId, budgetTotals, newCustomLineId, resolveBudget, type BudgetStatus, type BudgetView } from '@/lib/budget';
+import { budgetItemId, budgetMarkId, budgetTotals, newCustomLineId, resolveBudget, type BudgetStatus, type BudgetView } from '@/lib/budget';
 import { success } from '@/lib/haptics';
 import { balances, expenseInrMinor, formatMoney, fromMinor, inr, settleUp } from '@/lib/money';
 import { uid } from '@/lib/storage';
@@ -40,6 +41,7 @@ export default function Wallet() {
   const [tab, setTab] = useState<'spend' | 'plan'>('spend');
   const [showBalances, setShowBalances] = useState(false);
   const [convertOpen, setConvertOpen] = useState(false);
+  const [calcOpen, setCalcOpen] = useState(false);
   const [editing, setEditing] = useState<BudgetView | 'new' | null>(null);
 
   const decimalsFor = (code: string) => (code === trip.currency.code ? trip.currency.decimals : 2);
@@ -75,7 +77,16 @@ export default function Wallet() {
       <ScrollView refreshControl={refreshControl} contentContainerStyle={{ padding: space.lg, paddingTop: insets.top + space.sm, paddingBottom: 130 }}>
         <Row style={{ justifyContent: 'space-between' }}>
           <Txt v="h1">Wallet</Txt>
-          <Pill small icon="swap-horizontal" label={`${trip.currency.code} ⇄ INR`} onPress={() => setConvertOpen(true)} />
+          <Row gap={space.xs}>
+            {trip.currency.code === 'INR' ? (
+              <Pill small icon="car" label="Fuel & Cost" onPress={() => setCalcOpen(true)} />
+            ) : (
+              <>
+                <Pill small icon="car" label="Fuel" onPress={() => setCalcOpen(true)} />
+                <Pill small icon="swap-horizontal" label={`${trip.currency.code} ⇄ INR`} onPress={() => setConvertOpen(true)} />
+              </>
+            )}
+          </Row>
         </Row>
 
         <Row style={{ marginTop: space.md, backgroundColor: colors.surface, borderRadius: radius.pill, padding: 4 }} gap={4}>
@@ -278,6 +289,49 @@ export default function Wallet() {
 
       <Sheet visible={convertOpen} onClose={() => setConvertOpen(false)} title="Quick convert">
         <CurrencyConverter currency={trip.currency} bare />
+      </Sheet>
+
+      <Sheet visible={calcOpen} onClose={() => setCalcOpen(false)} title="Fuel & cost estimator">
+        {(() => {
+          const transportLine = lines.find((l) => l.category === 'transport');
+          const foodLine = lines.find((l) => l.category === 'food');
+          const staysAndOtherInr = lines
+            .filter((l) => l.id !== transportLine?.id && l.id !== foodLine?.id)
+            .reduce((sum, l) => sum + l.amountInr, 0);
+          return (
+            <RoadTripCalculator
+              trip={trip}
+              staysAndOtherInr={staysAndOtherInr}
+              onApplyBudget={({ transportInr, foodInr, transportNote, foodNote }) => {
+                const tid = transportLine?.id ?? newCustomLineId();
+                put('checklist', {
+                  id: budgetMarkId(trip.id, tid),
+                  tripId: trip.id,
+                  itemId: budgetItemId(tid),
+                  travelerId: '',
+                  done: false,
+                  amountInr: transportInr,
+                  status: 'estimate',
+                  note: transportNote,
+                  ...(transportLine ? {} : { label: 'Petrol & FASTag tolls (est.)', category: 'transport' }),
+                });
+                const fid = foodLine?.id ?? newCustomLineId();
+                put('checklist', {
+                  id: budgetMarkId(trip.id, fid),
+                  tripId: trip.id,
+                  itemId: budgetItemId(fid),
+                  travelerId: '',
+                  done: false,
+                  amountInr: foodInr,
+                  status: 'estimate',
+                  note: foodNote,
+                  ...(foodLine ? {} : { label: 'Meals, tea & coffee (est.)', category: 'food' }),
+                });
+                setCalcOpen(false);
+              }}
+            />
+          );
+        })()}
       </Sheet>
 
       <LineSheet
