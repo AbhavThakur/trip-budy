@@ -235,11 +235,11 @@ export default function Radar() {
                   elevation: active ? 8 : 4,
                 }}>
                 {p.n ? (
-                  <Txt v="small" style={{ fontWeight: '900', fontSize: active ? 15 : 12 }} color={active ? '#080C14' : c.color}>
+                  <Txt v="small" style={{ fontWeight: '900', fontSize: active ? 15 : 12 }} color={active ? '#FFFFFF' : c.color}>
                     {p.n}
                   </Txt>
                 ) : (
-                  <Icon name={c.icon as IconName} size={active ? 18 : 14} color={active ? '#080C14' : c.color} />
+                  <Icon name={c.icon as IconName} size={active ? 18 : 14} color={active ? '#FFFFFF' : c.color} />
                 )}
               </View>
             </Marker>
@@ -247,7 +247,7 @@ export default function Radar() {
         })}
       </Map>
 
-      <View style={{ position: 'absolute', top: 0, left: 0, right: 0, paddingTop: insets.top + space.sm, paddingBottom: space.sm, backgroundColor: 'rgba(8,12,20,0.88)' }}>
+      <View style={{ position: 'absolute', top: 0, left: 0, right: 0, paddingTop: insets.top + space.sm, paddingBottom: space.sm, backgroundColor: colors.overlay }}>
         <Row style={{ paddingHorizontal: space.lg, justifyContent: 'space-between' }}>
           <View>
             <Txt v="h2">Radar</Txt>

@@ -7,6 +7,7 @@ import { useSession } from '@/store/session';
 import { useTrips } from '@/store/trips';
 
 import { planReminders, type Reminder } from './reminders';
+import { applyScheduleOverride, scheduleKey } from './schedule';
 
 const CHANNEL = 'trip-reminders';
 const MAX = 60;
@@ -50,7 +51,8 @@ export function upcomingReminders(): Reminder[] {
   if (!reminders.on) return [];
   const now = Date.now();
   return Object.values(trips)
-    .filter((t) => Date.parse(`${t.endDate}T23:59:59Z`) > now)
+    .map((t) => applyScheduleOverride(t, marks[scheduleKey(t.id)]))
+    .filter((t) => t.tripStatus !== 'postponed' && t.tripStatus !== 'cancelled' && Date.parse(`${t.endDate}T23:59:59Z`) > now)
     .flatMap((trip) => planReminders({ trip, me: me[trip.id], now, enabled: reminders.kinds, done: (k) => Boolean(marks[k]?.done) }))
     .sort((a, b) => a.at - b.at)
     .slice(0, MAX);

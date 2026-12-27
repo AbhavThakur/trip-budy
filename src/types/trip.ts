@@ -342,6 +342,8 @@ export interface OfflineRegion {
   bounds: [number, number, number, number];
 }
 
+export type TripStatus = 'planned' | 'postponed' | 'cancelled';
+
 export interface Trip {
   schemaVersion: 1;
   id: ID;
@@ -352,6 +354,10 @@ export interface Trip {
   flag: string;
   startDate: string;
   endDate: string;
+  /** Optional lifecycle override (e.g. parked after a cancellation to reschedule later). */
+  tripStatus?: TripStatus;
+  postponedNote?: string;
+  originalDates?: { startDate: string; endDate: string };
   timezone: string;
   homeTimezone: string;
   speechLocale: string;

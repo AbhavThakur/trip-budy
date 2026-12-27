@@ -457,3 +457,69 @@ test('road trip fuel and cost estimator computes petrol, tolls, and food cleanly
   assert.equal(est.transportTotalInr, 10301);
   assert.equal(est.foodTotalInr, 6000);
 });
+
+import { applyScheduleOverride, cancellationAlerts, cloneTripForDates, scheduleKey, shiftIso, shiftYmd } from '../src/lib/schedule.ts';
+import { HOLIDAY_WINDOWS_2027 } from '../src/data/holidays-2027.ts';
+import { filterHolidayWindows, leaveRoiLabel, matchPostponedTrips, nextHolidayWindow } from '../src/lib/holidays.ts';
+
+test('postponed valparai skips live reminders and surfaces cancellation alerts', () => {
+  assert.equal(valparai.tripStatus, 'postponed');
+  assert.equal(tripPhase(valparai, new Date('2026-12-27T08:00:00Z')), 'postponed');
+  const reminders = planReminders({
+    trip: valparai,
+    now: Date.parse('2026-12-26T00:00:00Z'),
+    enabled: { prep: true, tickets: true, flights: true, hotels: true, daily: true },
+    done: () => false,
+  });
+  assert.equal(reminders.length, 0);
+  const alerts = cancellationAlerts(valparai);
+  assert.ok(alerts.some((a) => a.title.includes('Emerald Royal') && a.urgent));
+  assert.ok(alerts.some((a) => a.title.includes('Tamil Nadu Valparai e-Pass')));
+});
+
+test('schedule override shifts all dates preserving IST offset and downgrades confirmed bookings', () => {
+  assert.equal(shiftYmd('2026-12-27', 27), '2027-01-23');
+  assert.equal(shiftIso('2026-12-27T05:00:00+05:30', 27), '2027-01-23T05:00:00+05:30');
+  const moved = applyScheduleOverride(valparai, {
+    id: scheduleKey(valparai.id),
+    tripId: valparai.id,
+    itemId: 'trip-schedule',
+    travelerId: '',
+    done: true,
+    tripStatus: 'planned',
+    newStartDate: '2027-01-23',
+    origStartDate: '2026-12-27',
+    origEndDate: '2026-12-31',
+    updatedAt: '2026-12-27T07:00:00Z',
+  });
+  assert.equal(moved.tripStatus, 'planned');
+  assert.equal(moved.startDate, '2027-01-23');
+  assert.equal(moved.endDate, '2027-01-27');
+  assert.equal(moved.days[0].date, '2027-01-23');
+  assert.equal(moved.stays[0].checkIn.slice(0, 10), '2027-01-23');
+  assert.ok(moved.stays[0].checkIn.endsWith('+05:30'));
+  assert.equal(moved.stays[0].status, 'verify');
+  assert.equal(moved.passes.find((p) => p.id === 'tn-epass')?.status, 'verify');
+  assert.ok(moved.openQuestions[0].includes('Rescheduled from 2026-12-27'));
+  const cloned = cloneTripForDates(valparai, '2027-04-15', 'valparai-apr-2027', 'Valparai Apr');
+  assert.equal(cloned.id, 'valparai-apr-2027');
+  assert.equal(cloned.startDate, '2027-04-15');
+  assert.equal(cloned.endDate, '2027-04-19');
+  assert.equal(cloned.tripStatus, 'planned');
+});
+
+test('2027 holiday catalog filters Bengaluru windows and matches postponed Valparai', () => {
+  const next = nextHolidayWindow(HOLIDAY_WINDOWS_2027, '2026-12-27', true);
+  assert.equal(next?.id, '2027-new-year');
+  const doptOnly = filterHolidayWindows(HOLIDAY_WINDOWS_2027, { today: '2026-12-27', includeKarnataka: false });
+  assert.ok(!doptOnly.some((w) => w.id === '2027-diwali-rajyotsava'));
+  const zeroLeaveKA = filterHolidayWindows(HOLIDAY_WINDOWS_2027, { today: '2027-02-01', includeKarnataka: true, maxLeaves: 0 });
+  assert.ok(zeroLeaveKA.some((w) => w.id === '2027-diwali-rajyotsava' && w.daysOff === 4));
+  const rep = HOLIDAY_WINDOWS_2027.find((w) => w.id === '2027-republic-day');
+  const matches = matchPostponedTrips(rep, [valparai]);
+  assert.equal(matches.length, 1);
+  assert.equal(matches[0].exact, true);
+  assert.equal(matches[0].trip.id, 'valparai-2026');
+  const apr = HOLIDAY_WINDOWS_2027.find((w) => w.id === '2027-ram-navami-mahavir');
+  assert.equal(leaveRoiLabel(apr), '5d for 1L (5×)');
+});

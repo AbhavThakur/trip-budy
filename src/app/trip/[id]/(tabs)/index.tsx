@@ -4,6 +4,7 @@ import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AddStopSheet } from '@/components/add-stop';
+import { TripScheduleSheet } from '@/components/trip-schedule-sheet';
 import { DayHeader, DayPills, NowNextHud, StopRow, useNow } from '@/components/timeline';
 import { JoinedStack, MeChip, useJoinStates, useOpenWhoAmI } from '@/components/identity';
 import { SyncLine } from '@/components/sync-dot';
@@ -37,6 +38,7 @@ export default function Expedition() {
   const phase = tripPhase(trip, now);
   const openWho = useOpenWhoAmI();
   const [adding, setAdding] = useState(false);
+  const [scheduling, setScheduling] = useState(false);
   // bundled trips are rebuilt from the app on every update, so hand edits only stick on trips made in the app
   const editable = !bundledById()[trip.id];
   const deleteStop = (stopId: string) =>
@@ -66,7 +68,7 @@ export default function Expedition() {
       </View>
 
       <View style={{ paddingHorizontal: space.lg, marginTop: space.md }}>
-        <NowNextHud trip={trip} />
+        <NowNextHud trip={trip} onSchedule={() => setScheduling(true)} />
         <Row style={{ marginTop: space.md, alignItems: 'stretch' }}>
           {phase !== 'completed' && (
             <Card onPress={() => router.push(`/trip/${trip.id}/readiness`)} style={{ flex: 1, padding: space.md }}>
@@ -95,20 +97,30 @@ export default function Expedition() {
             </Row>
           </Card>
         </Row>
-        <Card onPress={() => router.push(`/trip/${trip.id}/flow`)} style={{ marginTop: space.sm, padding: space.md }}>
-          <Row style={{ justifyContent: 'space-between' }}>
-            <Row gap={space.sm} style={{ flex: 1 }}>
-              <Icon name="git-network-outline" size={18} color={colors.emerald} />
-              <View style={{ flex: 1 }}>
-                <Txt v="h3">Trip Flow</Txt>
-                <Txt v="small" color={colors.textDim} numberOfLines={1} style={{ fontSize: 11 }}>
-                  {trip.days.map((d) => `D${d.index}`).join(' → ')} · Offline route diagram
-                </Txt>
-              </View>
+        <Row gap={space.sm} style={{ marginTop: space.sm }}>
+          <Card onPress={() => router.push(`/trip/${trip.id}/flow`)} style={{ flex: 1, padding: space.md }}>
+            <Row style={{ justifyContent: 'space-between' }}>
+              <Row gap={space.sm} style={{ flex: 1 }}>
+                <Icon name="git-network-outline" size={18} color={colors.emerald} />
+                <View style={{ flex: 1 }}>
+                  <Txt v="h3">Trip Flow</Txt>
+                  <Txt v="small" color={colors.textDim} numberOfLines={1} style={{ fontSize: 11 }}>
+                    {trip.days.length}d route diagram
+                  </Txt>
+                </View>
+              </Row>
+              <Icon name="chevron-forward" size={16} color={colors.textDim} />
             </Row>
-            <Icon name="chevron-forward" size={16} color={colors.textDim} />
-          </Row>
-        </Card>
+          </Card>
+          <Card onPress={() => setScheduling(true)} style={{ padding: space.md, borderColor: phase === 'postponed' ? colors.gold : colors.border }}>
+            <Row gap={6}>
+              <Icon name="calendar-outline" size={16} color={colors.gold} />
+              <Txt v="h3" style={{ fontSize: 13 }}>
+                {phase === 'postponed' ? 'Reschedule' : 'Dates'}
+              </Txt>
+            </Row>
+          </Card>
+        </Row>
       </View>
 
       <View style={{ marginTop: space.xl }}>
@@ -132,6 +144,7 @@ export default function Expedition() {
         )}
       </View>
       {editable && <AddStopSheet trip={trip} day={day} visible={adding} onClose={() => setAdding(false)} />}
+      <TripScheduleSheet trip={trip} visible={scheduling} onClose={() => setScheduling(false)} />
     </ScrollView>
   );
 }

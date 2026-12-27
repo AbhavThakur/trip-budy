@@ -56,9 +56,10 @@ export function daysUntil(ymd: string, now = new Date()) {
   return Math.round((target - today) / 864e5);
 }
 
-export type TripPhase = 'upcoming' | 'active' | 'completed';
+export type TripPhase = 'upcoming' | 'active' | 'completed' | 'postponed';
 
 export function tripPhase(trip: Trip, now = new Date()): TripPhase {
+  if (trip.tripStatus === 'postponed' || trip.tripStatus === 'cancelled') return 'postponed';
   const today = todayIn(trip.timezone, now);
   if (today < trip.startDate) return 'upcoming';
   if (today > trip.endDate) return 'completed';

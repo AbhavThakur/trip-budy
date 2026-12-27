@@ -30,6 +30,9 @@ interface SessionState {
   members: Record<ID, Member[]>;
   largeText: boolean;
   vaultLock: boolean;
+  /** Optional annual leave balance & region toggle for the Long-Weekend Holiday Planner. */
+  leaveBalance: number;
+  includeKarnatakaHolidays: boolean;
   reminders: { on: boolean; asked: boolean; kinds: Record<ReminderKind, boolean> };
   sync: { status: SyncStatus; lastSyncAt?: string; error?: string };
   setMe: (tripId: ID, travelerId: ID) => void;
@@ -40,7 +43,7 @@ interface SessionState {
   setMembers: (tripId: ID, members: Member[]) => void;
   hideTrip: (tripId: ID) => void;
   setCodeOnly: (tripId: ID, on: boolean) => void;
-  setPref: (p: Partial<Pick<SessionState, 'largeText' | 'vaultLock'>>) => void;
+  setPref: (p: Partial<Pick<SessionState, 'largeText' | 'vaultLock' | 'leaveBalance' | 'includeKarnatakaHolidays'>>) => void;
   setReminders: (p: Partial<SessionState['reminders']>) => void;
 }
 
@@ -56,6 +59,8 @@ export const useSession = create<SessionState>()(
       members: {},
       largeText: false,
       vaultLock: true,
+      leaveBalance: 12,
+      includeKarnatakaHolidays: true,
       reminders: { on: true, asked: false, kinds: { flights: true, hotels: true, tickets: true, prep: true, daily: true } },
       sync: { status: 'local-only' },
       setMe: (tripId, travelerId) => set((s) => ({ me: { ...s.me, [tripId]: travelerId } })),

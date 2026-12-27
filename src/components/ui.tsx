@@ -169,9 +169,9 @@ export function Avatar({ t, size = 32, ring }: { t: Pick<Traveler, 'shortName' |
         alignItems: 'center',
         justifyContent: 'center',
         borderWidth: ring ? 2 : 0,
-        borderColor: colors.bg,
+        borderColor: colors.surface,
       }}>
-      <Text style={{ color: colors.bg, fontWeight: '800', fontSize: size * 0.42 }}>{t.shortName.slice(0, 1)}</Text>
+      <Text style={{ color: '#FFFFFF', fontWeight: '800', fontSize: size * 0.42 }}>{t.shortName.slice(0, 1)}</Text>
     </View>
   );
 }
@@ -194,7 +194,7 @@ export function Ring({ pct, size = 72, stroke = 7, color = colors.emerald, child
   return (
     <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
       <Svg width={size} height={size} style={StyleSheet.absoluteFill}>
-        <Circle cx={size / 2} cy={size / 2} r={r} stroke="rgba(255,255,255,0.1)" strokeWidth={stroke} fill="none" />
+        <Circle cx={size / 2} cy={size / 2} r={r} stroke="rgba(28,28,23,0.12)" strokeWidth={stroke} fill="none" />
         <Circle
           cx={size / 2}
           cy={size / 2}
@@ -281,6 +281,11 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
     padding: space.lg,
+    shadowColor: '#1C1C17',
+    shadowOpacity: 0.05,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 2,
   },
   pill: {
     flexDirection: 'row',
@@ -301,9 +306,9 @@ export const styles = StyleSheet.create({
     borderRadius: radius.md,
   },
   badge: { borderWidth: 1, borderRadius: 6, paddingHorizontal: 5, paddingVertical: 1 },
-  backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.55)' },
+  backdrop: { flex: 1, backgroundColor: 'rgba(28,28,23,0.45)' },
   sheet: {
-    backgroundColor: colors.surface2,
+    backgroundColor: colors.surface,
     borderTopLeftRadius: radius.xl,
     borderTopRightRadius: radius.xl,
     paddingHorizontal: space.xl,

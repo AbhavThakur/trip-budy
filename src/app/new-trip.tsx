@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, TextInput, View } from 'react-native';
 
@@ -15,12 +15,16 @@ import { colors, radius, space } from '@/theme';
 const input = { color: colors.text, fontSize: 16, padding: space.md, backgroundColor: colors.surface, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border } as const;
 
 export default function NewTrip() {
+  const params = useLocalSearchParams<{ title?: string; destination?: string; presetKey?: string; startDate?: string; days?: string }>();
   const setTrip = useTrips((s) => s.setTrip);
-  const [preset, setPreset] = useState<Preset>(PRESETS[0]);
-  const [title, setTitle] = useState('');
-  const [destination, setDestination] = useState('');
-  const [start, setStart] = useState(() => addDays(todayIn('Asia/Kolkata'), 30));
-  const [days, setDays] = useState(5);
+  const [preset, setPreset] = useState<Preset>(() => PRESETS.find((p) => p.key === params.presetKey) ?? PRESETS[0]);
+  const [title, setTitle] = useState(params.title ?? '');
+  const [destination, setDestination] = useState(params.destination ?? '');
+  const [start, setStart] = useState(() => (params.startDate && /^\d{4}-\d{2}-\d{2}$/.test(params.startDate) ? params.startDate : addDays(todayIn('Asia/Kolkata'), 30)));
+  const [days, setDays] = useState(() => {
+    const parsed = Number(params.days);
+    return Number.isFinite(parsed) && parsed >= 1 && parsed <= 60 ? parsed : 5;
+  });
   const [people, setPeople] = useState<string[]>(['', '']);
   const [touched, setTouched] = useState(false);
 

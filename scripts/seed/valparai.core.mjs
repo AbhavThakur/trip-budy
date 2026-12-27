@@ -20,6 +20,9 @@ export const valparaiCore = {
   flag: '🇮🇳',
   startDate: '2026-12-27',
   endDate: '2026-12-31',
+  tripStatus: 'postponed',
+  postponedNote: 'Postponed from Dec 27–31, 2026 for health recovery — all route research, stays & fuel plan kept ready to reschedule (best next fit: Jan 23–26 or Apr 15–19, 2027).',
+  originalDates: { startDate: '2026-12-27', endDate: '2026-12-31' },
   timezone: 'Asia/Kolkata',
   homeTimezone: 'Asia/Kolkata',
   speechLocale: 'ta-IN',
@@ -642,6 +645,7 @@ export const valparaiCore = {
     { id: 'coimbatore-isha', name: 'Coimbatore & Adiyogi', bounds: [76.68, 10.92, 77.08, 11.1] },
   ],
   openQuestions: [
+    'URGENT (Trip postponed): Cancel Emerald Royal Residency (Dec 29–30, Agoda ₹2,145.97) before Dec 28, 2026 for free cancellation, and request refund/credit for Sri Kamadhenu Residency (Dec 30–31, ₹1,469.03). Inform Hills View Stay (no advance paid).',
     'Confirm you canceled the earlier Dec 28–29 Emerald Royal Agoda booking (if still open) before Dec 27 for the ₹0 refund.',
     'Upload the TN Valparai e-Pass QR image plus Emerald Royal & Sri Kamadhenu vouchers into the encrypted Vault for offline access.',
     'Confirm Hills View Stay room/bathroom/parking on arrival (₹2,400 pay at property, no advance).',

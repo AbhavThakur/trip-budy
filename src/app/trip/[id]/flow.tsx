@@ -225,7 +225,7 @@ function DayBadge({
 }
 
 /** Static scenic background layers extracted into React.memo so they never re-render per animation frame. */
-const ValparaiBackdrop = memo(function ValparaiBackdrop() {
+const ValparaiBackdrop = memo(function ValparaiBackdrop({ subtitle }: { subtitle: string }) {
   return (
     <>
       <Defs>
@@ -258,7 +258,7 @@ const ValparaiBackdrop = memo(function ValparaiBackdrop() {
         VALPARAI – ATHIRAPPILLY LOOP
       </SvgText>
       <SvgText x={190} y={30} fontSize={6.8} fontWeight="700" fill="#475569" textAnchor="middle" letterSpacing={0.9}>
-        DEC 27–31 · 5 DAYS · EX-BENGALURU
+        {subtitle}
       </SvgText>
 
       {/* Day 1 left mountain ridges */}
@@ -433,10 +433,27 @@ const StayOptionsBlock = memo(function StayOptionsBlock({ stay }: { stay: Stay }
   );
 });
 
+const STRENUOUS_RE = /\b(trek|hike|climb|cliff|boulder|trail|steep|steps|uphill|walk.*falls|hairpin)\b/i;
+
 /** Memoized so animation ticks inside AnimatedMapStage never re-render the heavy day schedule! */
-const DayDetailDeck = memo(function DayDetailDeck({ trip, day, passes }: { trip: Trip; day: Day; passes: Pass[] }) {
+const DayDetailDeck = memo(function DayDetailDeck({
+  trip,
+  day,
+  passes,
+  gentlePace,
+}: {
+  trip: Trip;
+  day: Day;
+  passes: Pass[];
+  gentlePace: boolean;
+}) {
   const color = dayColor(day.index);
-  const stops = useMemo(() => stopsForDay(trip, day).filter((s) => s.ref?.type !== 'stay-out' && s.ref?.type !== 'stay-in'), [trip, day]);
+  const allStops = useMemo(() => stopsForDay(trip, day).filter((s) => s.ref?.type !== 'stay-out' && s.ref?.type !== 'stay-in'), [trip, day]);
+  const stops = useMemo(() => {
+    if (!gentlePace) return allStops;
+    return allStops.filter((s) => !STRENUOUS_RE.test(`${s.title} ${s.notes ?? ''}`));
+  }, [allStops, gentlePace]);
+  const skippedCount = allStops.length - stops.length;
   const stay = useMemo(() => trip.stays.find((s) => s.id === day.stayId), [trip.stays, day.stayId]);
   const transfer = useMemo(() => trip.transfers.find((t) => t.when?.slice(0, 10) === day.date), [trip.transfers, day.date]);
 
@@ -458,6 +475,17 @@ const DayDetailDeck = memo(function DayDetailDeck({ trip, day, passes }: { trip:
         </View>
         <Pill small icon="map" label="Radar" color={colors.sky} onPress={() => router.push(`/trip/${trip.id}/map`)} />
       </Row>
+
+      {gentlePace && (
+        <Row gap={6} style={{ marginTop: space.sm, padding: space.sm, borderRadius: radius.sm, backgroundColor: colors.emeraldSoft }}>
+          <Icon name="leaf-outline" size={14} color={colors.emerald} />
+          <Txt v="small" color={colors.emerald} style={{ flex: 1, fontSize: 12 }}>
+            {skippedCount > 0
+              ? `Gentle pace ON — hidden ${skippedCount} trek/steep/cliff stop${skippedCount === 1 ? '' : 's'}. Rest & scenic views kept.`
+              : 'Gentle pace ON — all stops today look comfortable.'}
+          </Txt>
+        </Row>
+      )}
 
       <WeatherStrip day={day} compact />
 
@@ -489,7 +517,7 @@ const DayDetailDeck = memo(function DayDetailDeck({ trip, day, passes }: { trip:
 
       <View style={{ marginTop: space.md, borderTopWidth: 1, borderColor: colors.border, paddingTop: space.md, gap: space.sm }}>
         <Txt v="tiny" color={colors.textDim}>
-          Full Day Schedule ({stops.length} stops)
+          {gentlePace ? `Gentle Pace Schedule (${stops.length} stops)` : `Full Day Schedule (${stops.length} stops)`}
         </Txt>
         {stops.map((st, idx) => {
           const c = categoryStyle[st.category];
@@ -501,7 +529,7 @@ const DayDetailDeck = memo(function DayDetailDeck({ trip, day, passes }: { trip:
                 gap: space.sm,
                 paddingBottom: idx < stops.length - 1 ? space.sm : 0,
                 borderBottomWidth: idx < stops.length - 1 ? 1 : 0,
-                borderColor: 'rgba(255,255,255,0.05)',
+                borderColor: colors.border,
               }}>
               <View style={{ width: 46, alignItems: 'flex-end' }}>
                 <Txt v="small" color={color} style={{ fontWeight: '800', fontSize: 12 }}>
@@ -736,7 +764,9 @@ function AnimatedMapStage({
             width: cardW,
           }}>
           <Svg width={cardW} height={cardW * (580 / 380)} viewBox="0 0 380 580">
-            <ValparaiBackdrop />
+            <ValparaiBackdrop
+              subtitle={`${trip.tripStatus === 'postponed' ? 'POSTPONED · ' : `${dateRange(trip.startDate, trip.endDate).toUpperCase()} · `}${trip.days.length} DAYS · EX-BENGALURU`}
+            />
 
             {/* Subtle Adiyogi night glow synced to car position */}
             <Ellipse cx={308} cy={406} rx={44} ry={24} fill="#38BDF8" opacity={nightMode ? 0.28 : 0.11} />
@@ -880,6 +910,7 @@ export default function TripFlow() {
   const trip = useTrip(id)!;
   const isValparai = trip.id.startsWith('valparai-2026');
   const [selectedDay, setSelectedDay] = useState<number>(trip.days[0]?.index ?? 1);
+  const [gentlePace, setGentlePace] = useState(false);
 
   const activeDay = useMemo(() => trip.days.find((d) => d.index === selectedDay) ?? trip.days[0], [trip.days, selectedDay]);
   const dayPasses = useMemo(() => (trip.passes ?? []).filter((p) => p.dayIndex === activeDay.index), [trip.passes, activeDay.index]);
@@ -888,7 +919,12 @@ export default function TripFlow() {
   return (
     <Screen title="Live Trip Flow" subtitle={`${dateRange(trip.startDate, trip.endDate)} · ${trip.days.length} days · ${totalStops} stops`}>
       <AnimatedMapStage trip={trip} isValparai={isValparai} selectedDay={selectedDay} onSelectDay={setSelectedDay} />
-      <DayDetailDeck trip={trip} day={activeDay} passes={dayPasses} />
+      <Row gap={space.xs} style={{ marginTop: space.md, flexWrap: 'wrap' }}>
+        <Pill small active={!gentlePace} label="Full plan" onPress={() => setGentlePace(false)} />
+        <Pill small active={gentlePace} icon="leaf-outline" color={colors.emerald} label="Gentle / Plan B pace" onPress={() => setGentlePace((v) => !v)} />
+        <Pill small icon="medkit-outline" color={colors.rose} label="SOS / Medical" onPress={() => router.push(`/trip/${trip.id}/sos`)} />
+      </Row>
+      <DayDetailDeck trip={trip} day={activeDay} passes={dayPasses} gentlePace={gentlePace} />
 
       {trip.openQuestions && trip.openQuestions.length > 0 && (
         <Card style={{ marginTop: space.md, borderColor: colors.gold }}>

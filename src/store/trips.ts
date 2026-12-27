@@ -1,9 +1,12 @@
+import { useMemo } from 'react';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
 import { bundledTrips } from '@/data';
+import { applyScheduleOverride, scheduleKey } from '@/lib/schedule';
 import { kvStorage, nowIso } from '@/lib/storage';
 import { mergeWithBundle, bundleHash } from '@/lib/trip-merge';
+import { useLedger } from '@/store/ledger';
 import { useSession } from '@/store/session';
 import { variantTripId } from '@/lib/variant';
 import type { ID, Traveler, Trip } from '@/types/trip';
@@ -82,4 +85,22 @@ export const useTrips = create<TripState>()(
   ),
 );
 
-export const useTrip = (id: ID | undefined) => useTrips((s) => (id ? s.trips[id] : undefined));
+export const useTrip = (id: ID | undefined) => {
+  const raw = useTrips((s) => (id ? s.trips[id] : undefined));
+  const override = useLedger((s) => (id ? s.checklist[scheduleKey(id)] : undefined));
+  return useMemo(() => (raw ? applyScheduleOverride(raw, override) : undefined), [raw, override]);
+};
+
+export const useAllEffectiveTrips = () => {
+  const order = useTrips((s) => s.order);
+  const trips = useTrips((s) => s.trips);
+  const checklist = useLedger((s) => s.checklist);
+  return useMemo(
+    () =>
+      order
+        .map((id) => trips[id])
+        .filter(Boolean)
+        .map((t) => applyScheduleOverride(t, checklist[scheduleKey(t.id)])),
+    [order, trips, checklist],
+  );
+};

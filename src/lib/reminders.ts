@@ -60,6 +60,7 @@ const addDays = (ymd: string, n: number) => new Date(Date.parse(`${ymd}T12:00:00
 const hhmm = (iso?: string) => (iso ? iso.slice(11, 16) : '');
 
 export function planReminders({ trip, me, now, enabled, done, readinessPct }: PlanInput): Reminder[] {
+  if (trip.tripStatus === 'postponed' || trip.tripStatus === 'cancelled') return [];
   const out: Reminder[] = [];
   const url = `/trip/${trip.id}`;
   const add = (r: Omit<Reminder, 'url'> & { url?: string }) => {

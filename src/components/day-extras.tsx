@@ -124,7 +124,7 @@ export function DayVideosBlock({ videos, label = 'Route previews & vlogs' }: { v
                 borderRadius: radius.sm,
                 backgroundColor: colors.bg,
                 borderWidth: 1,
-                borderColor: 'rgba(255,255,255,0.06)',
+                borderColor: colors.border,
                 gap: 3,
               }}>
               <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start' }} gap={space.sm}>

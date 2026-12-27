@@ -65,6 +65,11 @@ export interface ChecklistMark extends SyncedRow {
   /** optional attached image id & remote storage path for outfit/pose photos */
   fileId?: ID;
   receiptPath?: string;
+  /** optional schedule override fields used by "trip-schedule" rows (postpone / reschedule) */
+  tripStatus?: 'planned' | 'postponed' | 'cancelled';
+  newStartDate?: string;
+  origStartDate?: string;
+  origEndDate?: string;
 }
 
 export interface DocFile extends SyncedRow {

@@ -34,10 +34,29 @@ function nextFlight(trip: Trip, now: Date): { flight: Flight; checkinOpensAt: nu
   return { flight: f, checkinOpensAt: Date.parse(f.depart) - hours * 3600e3 };
 }
 
-export function NowNextHud({ trip }: { trip: Trip }) {
+export function NowNextHud({ trip, onSchedule }: { trip: Trip; onSchedule?: () => void }) {
   const now = useNow();
   const phase = tripPhase(trip, now);
   const nf = nextFlight(trip, now);
+
+  if (phase === 'postponed') {
+    return (
+      <Card onPress={onSchedule} style={{ borderColor: colors.rose, backgroundColor: '#FDF2F1' }}>
+        <Row style={{ justifyContent: 'space-between' }}>
+          <Txt v="tiny" color={colors.rose}>
+            Postponed · Saved to reuse
+          </Txt>
+          <Icon name="calendar-outline" size={16} color={colors.rose} />
+        </Row>
+        <Txt v="h2" style={{ marginTop: 4 }}>
+          {trip.days.length} days ready whenever you are
+        </Txt>
+        <Txt v="small" color={colors.textDim} style={{ marginTop: 2 }}>
+          {trip.postponedNote || 'All routes, stays, fuel plan & notes are saved. Tap to pick new dates or view cancellation alerts.'}
+        </Txt>
+      </Card>
+    );
+  }
 
   if (phase === 'completed') {
     const stops = trip.days.reduce((n, d) => n + d.stops.length, 0);
@@ -62,7 +81,7 @@ export function NowNextHud({ trip }: { trip: Trip }) {
   const countdown = upcoming ? durationLabel(Date.parse(target) - now.getTime()) : undefined;
 
   return (
-    <Card style={{ borderColor: colors.gold, backgroundColor: '#14120B' }}>
+    <Card style={{ borderColor: colors.gold, backgroundColor: colors.ochreSoft }}>
       <Row style={{ justifyContent: 'space-between' }}>
         <Txt v="tiny" color={colors.gold}>
           {upcoming ? (trip.flights.length ? 'Countdown to takeoff' : 'Countdown to your trip') : nn.now ? 'Happening now' : 'Up next'}
@@ -188,7 +207,7 @@ export function StopRow({ trip, stop, last, isNow, onDelete }: { trip: Trip; sto
         {!last && <View style={{ width: 2, flex: 1, backgroundColor: colors.border }} />}
       </View>
       <Pressable onPress={() => setOpen((o) => !o)} style={{ flex: 1, paddingBottom: space.md }}>
-        <View style={{ backgroundColor: isNow ? '#14120B' : colors.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: isNow ? colors.gold : colors.border, padding: space.md }}>
+        <View style={{ backgroundColor: isNow ? colors.ochreSoft : colors.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: isNow ? colors.gold : colors.border, padding: space.md }}>
           <Row gap={space.sm} style={{ alignItems: 'flex-start' }}>
             <View style={{ width: 30, height: 30, borderRadius: 15, backgroundColor: c.soft, alignItems: 'center', justifyContent: 'center' }}>
               <Icon name={c.icon as IconName} size={15} color={c.color} />
